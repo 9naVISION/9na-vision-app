@@ -6,17 +6,21 @@
   <title>9NA VISIÓN — Sistema de Membresías y Códigos QR</title>
   <style>
     :root {
-      --bg-base: #07131a;
-      --bg-panel: #0c1f29;
-      --bg-card: #102835;
-      --bg-card-2: #0d202b;
-      --accent-cyan: #18c7d8;
-      --accent-amber: #f5b316;
-      --accent-green: #22c55e;
-      --accent-red: #ef4444;
-      --text-main: #f1f8fb;
-      --text-muted: #93b3c2;
-      --border-soft: rgba(24, 199, 216, 0.22);
+      --bg-base: #060d18;
+      --bg-panel: #0c1728;
+      --bg-card: #112138;
+      --bg-card-2: #0e1c30;
+      --bg-input: #07101d;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --violet: #a855f7;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f3f7fc;
+      --muted: #94a9c4;
+      --border: rgba(34, 211, 238, 0.22);
     }
 
     * {
@@ -26,68 +30,75 @@
     }
 
     body {
-      background: linear-gradient(135deg, #061017 0%, #091b24 55%, #07131a 100%);
-      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.11), transparent 45%),
+        var(--bg-base);
+      color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .app-container {
-      max-width: 1280px;
+    .app-wrap {
+      max-width: 1320px;
       margin: 0 auto;
     }
 
-    .header-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-soft);
+    /* Header */
+    .top-header {
+      background: linear-gradient(120deg, rgba(12, 23, 40, 0.96), rgba(19, 32, 58, 0.94));
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-group {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-amber), #e08e0b);
-      color: #07131a;
-      font-weight: 900;
-      font-size: 20px;
+    .brand-logo-svg {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #071120;
+      border: 1px solid rgba(245, 158, 11, 0.45);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(245, 179, 22, 0.25);
+      flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .brand-title-row {
+    .title-line {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand-name {
+    .brand-title {
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #ffffff;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #38bdf8, #ffffff 48%, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .rate-badge {
-      background: rgba(245, 179, 22, 0.16);
-      border: 1px solid rgba(245, 179, 22, 0.45);
-      color: var(--accent-amber);
+    .rate-pill {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
@@ -96,157 +107,185 @@
 
     .brand-sub {
       font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .kpi-value.amber {
-      color: var(--accent-amber);
-    }
-
-    .kpi-value.cyan {
-      color: var(--accent-cyan);
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      margin-top: 4px;
-      color: var(--text-muted);
-    }
-
-    .kpi-sub.green {
-      color: var(--accent-green);
-      font-weight: 700;
-    }
-
-    .nav-tabs {
+    .mascot-strip {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
+      background: rgba(7, 16, 29, 0.72);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      border-radius: 12px;
+      padding: 6px 10px;
     }
 
-    .nav-tab {
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      border: 1px solid var(--border-soft);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 13px;
+    .mascot-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text);
       font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
     }
 
-    .nav-tab.active {
-      background: var(--accent-amber);
-      color: #07131a;
-      border-color: var(--accent-amber);
+    .mascot-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: #091526;
+      flex-shrink: 0;
     }
 
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    .main-grid {
+    /* KPI Row */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 960px) {
-      .main-grid {
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .panel-box {
+    .kpi-card {
       background: var(--bg-panel);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .kpi-val.amber { color: #fbbf24; }
+    .kpi-val.cyan { color: var(--cyan); }
+
+    .kpi-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .kpi-hint.green {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #07101d;
+      border-color: #fbbf24;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .panel-title {
+    .box-title {
       font-size: 15px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .panel-desc {
+    .box-sub {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 12px;
     }
 
-    .qr-preview-box {
-      background: #07151e;
-      border: 1px dashed rgba(24, 199, 216, 0.35);
+    .qr-scan-box {
+      background: var(--bg-input);
+      border: 1px dashed rgba(34, 211, 238, 0.4);
       border-radius: 12px;
-      padding: 20px 14px;
+      padding: 16px 12px;
       text-align: center;
       margin-bottom: 12px;
     }
 
     .qr-tag {
       display: inline-block;
-      background: var(--accent-amber);
-      color: #07131a;
+      background: var(--amber);
+      color: #07101d;
+      font-size: 11px;
       font-weight: 900;
-      font-size: 12px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .qr-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .qr-sub {
-      font-size: 12px;
-      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
     .btn-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     .btn {
@@ -259,51 +298,40 @@
       transition: 0.15s ease;
     }
 
-    .btn-amber {
-      background: var(--accent-amber);
-      color: #07131a;
-    }
-
+    .btn-amber { background: var(--amber); color: #07101d; }
+    .btn-cyan { background: var(--cyan); color: #05131b; }
+    .btn-green { background: var(--green); color: #05160c; }
+    .btn-red { background: var(--red); color: #ffffff; }
     .btn-dark {
-      background: #152e3d;
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-    }
-
-    .btn-green {
-      background: var(--accent-green);
-      color: #06130b;
+      background: #142640;
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.25);
     }
 
     label {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
-      background: #07141d;
-      color: var(--text-main);
-      border: 1px solid rgba(24, 199, 216, 0.25);
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.24);
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 13px;
       margin-bottom: 10px;
+      font-family: inherit;
     }
 
-    .member-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .member-top {
+    /* Profile Header */
+    .profile-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -314,11 +342,35 @@
       margin-bottom: 14px;
     }
 
-    .member-chips {
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-photo-frame {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      background: #071222;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .profile-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .chip {
@@ -326,103 +378,250 @@
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .chip-cyan {
-      background: rgba(24, 199, 216, 0.18);
-      color: var(--accent-cyan);
-    }
+    .chip-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .chip-amber { background: var(--amber-soft); color: #fbbf24; }
+    .chip-green { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
 
-    .chip-amber {
-      background: rgba(245, 179, 22, 0.18);
-      color: var(--accent-amber);
-    }
-
-    .chip-green {
-      background: rgba(34, 197, 94, 0.18);
-      color: var(--accent-green);
-    }
-
-    .member-name {
+    .profile-name {
       font-size: 20px;
       font-weight: 900;
-      margin-bottom: 4px;
     }
 
-    .member-meta {
+    .profile-meta {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .stats-strip {
+    .stats-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .stat-box {
+    @media (max-width: 820px) {
+      .stats-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-tile {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px;
       text-align: center;
     }
 
-    .stat-num {
+    .stat-v {
       font-size: 17px;
       font-weight: 900;
     }
 
-    .stat-lbl {
+    .stat-l {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-top: 2px;
     }
 
-    .actions-grid {
+    .ops-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .action-card {
+    @media (max-width: 720px) {
+      .ops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .op-card {
       background: var(--bg-card-2);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
     }
 
-    .action-title {
+    .op-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
       font-size: 13px;
       font-weight: 800;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
+      color: var(--cyan);
     }
 
-    .action-note {
+    .op-note {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 10px;
       line-height: 1.35;
     }
 
-    .summary-box {
-      background: #07131a;
-      border: 1px solid rgba(245, 179, 22, 0.3);
+    .calc-box {
+      background: #07101c;
+      border: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: 10px;
       padding: 10px;
       font-size: 12px;
       margin-bottom: 10px;
+      line-height: 1.45;
     }
 
-    .feedback {
+    .msg {
       font-size: 12px;
-      color: var(--accent-amber);
+      color: #fbbf24;
       margin-top: 8px;
       min-height: 16px;
     }
 
+    /* Card Preview (Front & Back with QR) */
+    .cards-stage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .cards-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .membership-card {
+      position: relative;
+      aspect-ratio: 1.586 / 1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 2px solid var(--card-accent, #f59e0b);
+      background:
+        radial-gradient(circle at 85% 15%, var(--card-glow, rgba(245, 158, 11, 0.16)), transparent 42%),
+        linear-gradient(145deg, #090d14 0%, #101724 58%, #090c12 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .tier-bronze {
+      --card-accent: #d97706;
+      --card-glow: rgba(217, 119, 6, 0.22);
+      --card-label: #fb923c;
+    }
+
+    .tier-plata {
+      --card-accent: #cbd5e1;
+      --card-glow: rgba(203, 213, 225, 0.2);
+      --card-label: #e2e8f0;
+    }
+
+    .tier-golden {
+      --card-accent: #facc15;
+      --card-glow: rgba(250, 204, 21, 0.24);
+      --card-label: #fde047;
+    }
+
+    .mc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mc-tier {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--card-label, #fbbf24);
+    }
+
+    .mc-brand {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .mc-sub {
+      font-size: 10px;
+      color: #cbd5e1;
+      letter-spacing: 0.4px;
+    }
+
+    .mc-contact {
+      font-size: 10px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mc-back-body {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .mc-field-lbl {
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--card-label, #fbbf24);
+      letter-spacing: 0.5px;
+    }
+
+    .mc-field-val {
+      background: #f8fafc;
+      color: #0b111c;
+      border: 1.5px solid var(--card-accent, #f59e0b);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mc-qr-box {
+      background: #ffffff;
+      border: 2px solid var(--card-accent, #f59e0b);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      color: #07101d;
+    }
+
+    .mc-qr-caption {
+      font-size: 8px;
+      font-weight: 900;
+      margin-top: 3px;
+      color: #0f172a;
+    }
+
+    .mc-rules {
+      font-size: 8px;
+      color: #cbd5e1;
+      line-height: 1.28;
+    }
+
+    /* Table */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -430,498 +629,1094 @@
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 10px;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     th {
-      color: var(--accent-cyan);
-      font-size: 12px;
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .action-mini-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printCardArea, #printCardArea * {
+        visibility: visible;
+      }
+      #printCardArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header class="header-box">
-      <div class="brand-group">
-        <div class="brand-logo">9V</div>
+  <div class="app-wrap">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-logo-svg" aria-label="Logo 9NA VISIÓN">
+          <svg viewBox="0 0 64 64" width="46" height="46">
+            <defs>
+              <linearGradient id="wingCyan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+              <linearGradient id="wingGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#f97316" />
+              </linearGradient>
+            </defs>
+            <path d="M24 26 L8 15 L14 25 L6 23 L16 32 L24 33 Z" fill="url(#wingCyan)" />
+            <path d="M40 26 L56 15 L50 25 L58 23 L48 32 L40 33 Z" fill="url(#wingGold)" />
+            <circle cx="32" cy="30" r="13" fill="none" stroke="#e879f9" stroke-width="3" />
+            <path d="M37 25 A7 7 0 1 0 38 35 L30 52 L24 50 L31 36" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+            <polygon points="39,27 49,33 39,39" fill="#fbbf24" opacity="0.9" />
+          </svg>
+        </div>
         <div>
-          <div class="brand-title-row">
-            <span class="brand-name">9NA VISIÓN</span>
-            <span class="rate-badge">1 PUNTO = 1 CUP</span>
+          <div class="title-line">
+            <span class="brand-title">9NA VISIÓN</span>
+            <span class="rate-pill">1 PUNTO = 1 CUP</span>
           </div>
           <div class="brand-sub">Audiovisual • PC Games • PS4 — Sistema de Membresías y Códigos QR</div>
         </div>
       </div>
-      <div class="chip chip-green" id="cloudBadge">● Modo local / Listo para Supabase</div>
+
+      <div class="mascot-strip">
+        <div class="mascot-badge">
+          <div class="mascot-avatar">
+            <svg viewBox="0 0 40 40" width="34" height="34">
+              <rect width="40" height="40" fill="#111827" />
+              <polygon points="9,16 14,5 20,14" fill="#ea580c" />
+              <polygon points="31,16 26,5 20,14" fill="#ea580c" />
+              <circle cx="20" cy="21" r="10" fill="#f97316" />
+              <circle cx="16.5" cy="20" r="2.2" fill="#a855f7" />
+              <circle cx="23.5" cy="20" r="2.2" fill="#a855f7" />
+              <rect x="8" y="15" width="3" height="9" rx="1.5" fill="#22d3ee" />
+              <rect x="29" y="15" width="3" height="9" rx="1.5" fill="#22d3ee" />
+              <path d="M10 38 Q20 30 30 38 Z" fill="#1e293b" />
+            </svg>
+          </div>
+          <span>Zona Gamer</span>
+        </div>
+        <div class="mascot-badge">
+          <div class="mascot-avatar">
+            <svg viewBox="0 0 40 40" width="34" height="34">
+              <rect width="40" height="40" fill="#0f172a" />
+              <polygon points="9,16 14,5 20,14" fill="#c2410c" />
+              <polygon points="31,16 26,5 20,14" fill="#c2410c" />
+              <circle cx="20" cy="20" r="10" fill="#ea580c" />
+              <circle cx="16.5" cy="19.5" r="1.8" fill="#fef08a" />
+              <circle cx="23.5" cy="19.5" r="1.8" fill="#fef08a" />
+              <path d="M9 38 L12 29 L28 29 L31 38 Z" fill="#3f6212" />
+              <rect x="14" y="30" width="12" height="5" rx="1" fill="#4d7c0f" />
+            </svg>
+          </div>
+          <span>Zona Audiovisual</span>
+        </div>
+      </div>
     </header>
 
-    <section class="kpi-row">
+    <!-- KPIs -->
+    <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Socios Registrados</div>
-        <div class="kpi-value" id="kpiMembersCount">0</div>
-        <div class="kpi-sub green" id="kpiActiveCount">0 activos</div>
+        <div class="kpi-lbl">Socios Registrados</div>
+        <div class="kpi-val" id="kpiTotal">2</div>
+        <div class="kpi-hint green" id="kpiActive">2 activos</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Saldo Total en Circulación</div>
-        <div class="kpi-value amber" id="kpiTotalCup">0 CUP</div>
-        <div class="kpi-sub">Equivalencia 1 Pt = 1 CUP</div>
+        <div class="kpi-lbl">Saldo Total en Circulación</div>
+        <div class="kpi-val amber" id="kpiBalance">670 CUP</div>
+        <div class="kpi-hint">Equivalencia 1 Pt = 1 CUP</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Puntos Canjeados</div>
-        <div class="kpi-value cyan" id="kpiRedeemedPts">0 pts</div>
-        <div class="kpi-sub">Medida base de consumo</div>
+        <div class="kpi-lbl">Puntos Canjeados</div>
+        <div class="kpi-val cyan" id="kpiRedeemed">0 pts</div>
+        <div class="kpi-hint">Medida base de consumo</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Inactivos ≥ 90 / ≥ 180 días</div>
-        <div class="kpi-value" id="kpiInactiveCount">0</div>
-        <div class="kpi-sub">Revisión por inactividad</div>
+        <div class="kpi-lbl">Inactivos ≥ 90 / ≥ 180 días</div>
+        <div class="kpi-val" id="kpiInactive">0</div>
+        <div class="kpi-hint">Revisión por inactividad</div>
       </div>
     </section>
 
-    <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="escanner">Escáner y Caja</button>
-      <button class="nav-tab" data-tab="socios">Socios y QR</button>
-      <button class="nav-tab" data-tab="respaldo">Respaldo CSV / JSON</button>
-      <button class="nav-tab" data-tab="seguridad">Contraseña y Nube</button>
+    <!-- Navegación -->
+    <nav class="tabs-nav" id="mainTabs">
+      <button type="button" class="tab-btn active" data-tab="escanner">Escáner y Caja</button>
+      <button type="button" class="tab-btn" data-tab="socios">Socios y QR</button>
+      <button type="button" class="tab-btn" data-tab="respaldo">Respaldo CSV / JSON</button>
     </nav>
 
-    <section class="tab-section active" id="tab-escanner">
-      <div class="main-grid">
+    <!-- TAB 1: ESCÁNER Y CAJA -->
+    <section class="tab-panel active" id="tab-escanner">
+      <div class="two-col">
         <div>
-          <div class="panel-box">
-            <div class="panel-title">Escanear Código QR</div>
-            <div class="panel-desc">Usa la cámara o escribe/elige el código del socio</div>
-            <div class="qr-preview-box">
-              <div class="qr-tag">QR</div>
-              <div class="qr-title" id="qrStatusTitle">Cámara detenida</div>
-              <div class="qr-sub">Inicia la cámara para leer códigos QR al instante, o usa el selector y buscador manual debajo.</div>
+          <div class="box">
+            <div class="box-title">Escanear Código QR</div>
+            <div class="box-sub">Usa la cámara o escribe/elige el código del socio</div>
+            <div class="qr-scan-box">
+              <span class="qr-tag">QR</span>
+              <div style="font-size:14px;font-weight:800;margin-bottom:4px" id="camStateTitle">Cámara detenida</div>
+              <div style="font-size:12px;color:var(--muted)" id="camStateSub">Inicia la cámara para leer códigos QR al instante, o usa el selector y buscador manual debajo.</div>
             </div>
+            <video id="qrVideo" playsinline style="display:none;width:100%;border-radius:10px;margin-bottom:10px;background:#000;"></video>
             <div class="btn-row">
-              <button type="button" class="btn btn-amber" style="flex:1" id="btnStartCam">Iniciar Cámara</button>
-              <button type="button" class="btn btn-dark" style="flex:1" id="btnStopCam">Detener Cámara</button>
+              <button type="button" class="btn btn-amber" style="flex:1" id="btnCamStart">Iniciar Cámara</button>
+              <button type="button" class="btn btn-dark" style="flex:1" id="btnCamStop">Detener Cámara</button>
             </div>
-            <div class="feedback" id="camFeedback"></div>
+            <label for="manualQrInput" style="margin-top:6px">Simular lectura / Pegar código QR del socio</label>
+            <div class="btn-row">
+              <input type="text" id="manualQrInput" placeholder="Ej: 9V-GD-001" style="margin-bottom:0;flex:1" />
+              <button type="button" class="btn btn-cyan" id="btnScanCode">Leer QR</button>
+            </div>
+            <div class="msg" id="camMsg"></div>
           </div>
 
-          <div class="panel-box">
-            <label for="memberSelector">BUSCAR POR CÓDIGO DE TARJETA O NOMBRE</label>
-            <select id="memberSelector"></select>
-            <input type="text" id="memberSearch" placeholder="Escribe código (9V-GD-001) o nombre..." />
+          <div class="box">
+            <label for="searchMember">BUSCAR POR CÓDIGO DE TARJETA O NOMBRE</label>
+            <input type="text" id="searchMember" placeholder="Ej: 9V-GD-001 o Carlos" />
+            <label for="selectMember">O seleccionar socio directamente</label>
+            <select id="selectMember"></select>
+            <button type="button" class="btn btn-dark" style="width:100%" id="btnFindMember">Buscar</button>
           </div>
         </div>
 
-        <div class="member-card">
-          <div class="member-top">
-            <div>
-              <div class="member-chips">
-                <span class="chip chip-cyan" id="mCode">9V-GD-001</span>
-                <span class="chip chip-amber" id="mLevel">Nivel Dorado</span>
-                <span class="chip chip-green" id="mStatus">Activo</span>
+        <div>
+          <div class="box">
+            <div class="profile-head">
+              <div class="profile-identity">
+                <div class="profile-photo-frame" id="activeProfilePhoto"></div>
+                <div>
+                  <div class="chips">
+                    <span class="chip chip-cyan" id="pCode">9V-GD-001</span>
+                    <span class="chip chip-amber" id="pLevel">Golden</span>
+                    <span class="chip chip-green" id="pStatus">Activo</span>
+                  </div>
+                  <div class="profile-name" id="pName">Andy antela santisteban</div>
+                  <div class="profile-meta" id="pMeta">Carné: 95062105803 • Tel/WhatsApp: 52936808 • Grupo: Ambos</div>
+                </div>
               </div>
-              <div class="member-name" id="mName">Andy antela santisteban</div>
-              <div class="member-meta" id="mMeta">Carné: 95062105803 • Tel/WhatsApp: 52936808 • Grupo: Ambos</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-dark" id="btnEditProfile">Editar Perfil</button>
-              <button type="button" class="btn btn-amber" id="btnPrintQr">Imprimir QR</button>
-            </div>
-          </div>
-
-          <div class="stats-strip">
-            <div class="stat-box">
-              <div class="stat-num" id="mInitial">500</div>
-              <div class="stat-lbl">Iniciales</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" style="color:var(--accent-green)" id="mEarned">100</div>
-              <div class="stat-lbl">Ganados (+)</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" style="color:var(--accent-red)" id="mRedeemed">0</div>
-              <div class="stat-lbl">Canjeados (-)</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" style="color:var(--accent-amber)" id="mBalance">600 CUP</div>
-              <div class="stat-lbl">Saldo Actual</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="mInactiveDays">0 días</div>
-              <div class="stat-lbl" id="mLastActive">Días inactivo · Hoy</div>
-            </div>
-          </div>
-
-          <div class="actions-grid">
-            <div class="action-card">
-              <div class="action-title">Registrar Ganancia Diaria <span class="chip chip-green">Disponible hoy</span></div>
-              <div class="action-note">Solo se permite 1 ganancia de puntos por día. Se recomienda usar números pares.</div>
-              <label for="dailyGainInput">Puntos a sumar (1 Pt = 1 CUP)</label>
-              <input type="number" id="dailyGainInput" value="20" min="0" step="2" />
-              <button type="button" class="btn btn-green" style="width:100%" id="btnAddGain">Sumar Puntos de Hoy</button>
-              <div class="feedback" id="gainFeedback"></div>
-            </div>
-
-            <div class="action-card">
-              <div class="action-title">Canjear Puntos</div>
-              <div class="action-note">Si el monto excede el saldo actual, se agota el saldo y la diferencia se cobra en efectivo.</div>
-              <label for="purchaseAmountInput">Valor Compra (CUP)</label>
-              <input type="number" id="purchaseAmountInput" value="50" min="0" />
-              <label for="redeemPtsInput">Puntos a Canjear</label>
-              <input type="number" id="redeemPtsInput" value="50" min="0" />
-              <div class="summary-box" id="redeemSummary">
-                <div>Puntos a descontar: <strong id="sumPts">50 pts</strong> (Saldo: <span id="sumBal">600</span>)</div>
-                <div>Diferencia en efectivo: <strong style="color:var(--accent-amber)" id="sumCash">0 CUP</strong></div>
+              <div class="btn-row" style="margin-bottom:0">
+                <button type="button" class="btn btn-dark" id="btnQuickEdit">Editar Perfil</button>
+                <button type="button" class="btn btn-amber" id="btnGoCard">Ver / Imprimir Tarjeta</button>
               </div>
-              <button type="button" class="btn btn-amber" style="width:100%" id="btnConfirmRedeem">Confirmar Canje</button>
-              <div class="feedback" id="redeemFeedback"></div>
+            </div>
+
+            <div class="stats-5">
+              <div class="stat-tile">
+                <div class="stat-v" id="sInitial">500</div>
+                <div class="stat-l">Iniciales</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-v" style="color:var(--green)" id="sEarned">100</div>
+                <div class="stat-l">Ganados (+)</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-v" style="color:var(--red)" id="sRedeemed">0</div>
+                <div class="stat-l">Canjeados (-)</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-v" style="color:#fbbf24" id="sBalance">600 CUP</div>
+                <div class="stat-l">Saldo Actual</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-v" id="sInactive">0 días</div>
+                <div class="stat-l" id="sLastDate">Última: 2026-12-10</div>
+              </div>
+            </div>
+
+            <div class="ops-grid">
+              <div class="op-card">
+                <div class="op-head">
+                  <span>Registrar Ganancia Diaria</span>
+                  <span class="chip chip-green" id="dailyStatusChip">Disponible hoy</span>
+                </div>
+                <div class="op-note">Solo se permite 1 ganancia de puntos por día. Se recomienda usar números pares.</div>
+                <label for="gainInput">Puntos a sumar (1 Pt = 1 CUP)</label>
+                <input type="number" id="gainInput" value="20" min="0" step="2" />
+                <button type="button" class="btn btn-green" style="width:100%" id="btnSumGain">Sumar Puntos de Hoy</button>
+                <div class="msg" id="gainMsg"></div>
+              </div>
+
+              <div class="op-card">
+                <div class="op-head">
+                  <span>Canjear Puntos</span>
+                  <span class="chip chip-amber">Múltiplos recomendados</span>
+                </div>
+                <div class="op-note">Si el monto excede el saldo actual, se agota el saldo y la diferencia se cobra en efectivo.</div>
+                <label for="buyInput">Valor Compra (CUP)</label>
+                <input type="number" id="buyInput" value="50" min="0" />
+                <label for="redeemInput">Puntos a Canjear</label>
+                <input type="number" id="redeemInput" value="50" min="0" />
+                <div class="calc-box">
+                  <div>Puntos a descontar: <strong id="calcPts">50 pts</strong> (Saldo: <span id="calcBal">600</span>)</div>
+                  <div>Diferencia en efectivo: <strong style="color:#fbbf24" id="calcCash">0 CUP</strong></div>
+                </div>
+                <button type="button" class="btn btn-amber" style="width:100%" id="btnDoRedeem">Confirmar Canje</button>
+                <div class="msg" id="redeemMsg"></div>
+              </div>
             </div>
           </div>
+
+          <!-- Tarjeta QR del socio seleccionado -->
+          <div class="box" id="printCardArea">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+              <div>
+                <div class="box-title">Tarjeta de Membresía Lista para Imprimir / Exportar</div>
+                <div class="box-sub" style="margin-bottom:0">Frente y dorso generados con los datos del socio y su código QR (sin foto de perfil en la tarjeta)</div>
+              </div>
+              <div class="btn-row" style="margin-bottom:0">
+                <button type="button" class="btn btn-amber" id="btnPrintMemberCard">Imprimir Tarjeta</button>
+                <button type="button" class="btn btn-cyan" id="btnExportCardPng">Exportar Tarjeta PNG</button>
+              </div>
+            </div>
+
+            <div class="cards-stage">
+              <div class="membership-card tier-golden" id="cardFrontEl">
+                <div class="mc-top">
+                  <span class="mc-tier" id="frontTierLabel">TARJETA DE MEMBRESÍA • GOLDEN</span>
+                  <span style="font-size:10px;color:#cbd5e1" id="frontCodePill">9V-GD-001</span>
+                </div>
+                <div style="text-align:center">
+                  <div class="mc-brand">9NA VISIÓN</div>
+                  <div class="mc-sub">AUDIOVISUAL • PC GAMES • PS4</div>
+                </div>
+                <div class="mc-contact">
+                  <span>+53 53820483</span>
+                  <span>Calle Camagüey / 11 y 13 apart 2 en bajo EDF 11402</span>
+                </div>
+              </div>
+
+              <div class="membership-card tier-golden" id="cardBackEl">
+                <div class="mc-top">
+                  <span class="mc-tier" id="backTierLabel">TARJETA DE MEMBRESÍA • GOLDEN</span>
+                  <span style="font-size:9px;color:#cbd5e1">DORSO</span>
+                </div>
+                <div class="mc-back-body">
+                  <div>
+                    <div class="mc-field-lbl">NOMBRE Y APELLIDOS</div>
+                    <div class="mc-field-val" id="backNameVal">Andy antela santisteban</div>
+                    <div class="mc-field-lbl">CARNÉ DE IDENTIDAD</div>
+                    <div class="mc-field-val" id="backCiVal">95062105803</div>
+                    <div class="mc-field-lbl">NÚMERO DE CANJE / CÓDIGO</div>
+                    <div class="mc-field-val" id="backCodeVal" style="margin-bottom:0">9V-GD-001</div>
+                  </div>
+                  <div class="mc-qr-box">
+                    <div id="memberQrSvgWrap"></div>
+                    <div class="mc-qr-caption">CÓDIGO QR / ESCANEAR</div>
+                  </div>
+                </div>
+                <div class="mc-rules">
+                  • Tarjeta personal e intransferible vinculada al titular. • El uso indebido o por terceros causará la cancelación automática. • Válida para acumulación y canje de puntos según reglamento.
+                </div>
+              </div>
+            </div>
+            <div class="msg" id="cardExportMsg"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="tab-section" id="tab-socios">
-      <div class="panel-box">
-        <div class="panel-title">Registrar Nuevo Socio</div>
-        <form id="newMemberForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;margin-top:10px">
-          <div>
-            <label for="nmCode">Código</label>
-            <input type="text" id="nmCode" placeholder="9V-GD-003" required />
-          </div>
-          <div>
-            <label for="nmName">Nombre completo</label>
-            <input type="text" id="nmName" placeholder="Nombre del socio" required />
-          </div>
-          <div>
-            <label for="nmLevel">Nivel</label>
-            <input type="text" id="nmLevel" value="Nivel Dorado" />
-          </div>
-          <div>
-            <label for="nmInitial">Puntos iniciales</label>
-            <input type="number" id="nmInitial" value="100" min="0" />
-          </div>
-          <div>
-            <button type="submit" class="btn btn-amber" style="width:100%;margin-bottom:10px">Crear Socio</button>
-          </div>
-        </form>
-      </div>
+    <!-- TAB 2: SOCIOS Y QR -->
+    <section class="tab-panel" id="tab-socios">
+      <div class="two-col">
+        <div class="box">
+          <div class="box-title" id="formModeTitle">Nuevo Perfil de Socio</div>
+          <div class="box-sub">Genera su tarjeta digital con código QR al guardar</div>
 
-      <div class="panel-box">
-        <div class="panel-title">Directorio de Socios</div>
-        <table>
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Socio</th>
-              <th>Nivel</th>
-              <th>Saldo (CUP)</th>
-              <th>Canjeados</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody id="membersDirectoryBody"></tbody>
-        </table>
-      </div>
-    </section>
+          <form id="memberForm">
+            <label for="fCode">Código Tarjeta *</label>
+            <input type="text" id="fCode" placeholder="9V-BR-001" required />
 
-    <section class="tab-section" id="tab-respaldo">
-      <div class="panel-box">
-        <div class="panel-title">Respaldo y Exportación</div>
-        <div class="panel-desc">Descarga tus socios y movimientos en JSON o CSV desde el navegador.</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button type="button" class="btn btn-amber" id="btnExportJson">Exportar JSON</button>
-          <button type="button" class="btn btn-dark" id="btnExportCsv">Exportar CSV</button>
+            <label for="fName">Nombre y Apellidos *</label>
+            <input type="text" id="fName" placeholder="Ej: Carlos Manuel Pérez Díaz" required />
+
+            <label for="fCi">Carné de Identidad</label>
+            <input type="text" id="fCi" placeholder="Ej: 98041245678" />
+
+            <label for="fPhone">Teléfono / WhatsApp</label>
+            <input type="text" id="fPhone" placeholder="Ej: +53 5XXXXXXX" />
+
+            <label for="fGroup">Grupo WhatsApp *</label>
+            <select id="fGroup">
+              <option value="Ambos">Ambos</option>
+              <option value="Juegos">Juegos</option>
+              <option value="Audiovisual">Audiovisual</option>
+            </select>
+
+            <label for="fLevel">Nivel Tarjeta *</label>
+            <select id="fLevel">
+              <option value="Bronze">Bronze</option>
+              <option value="Plata">Plata</option>
+              <option value="Golden" selected>Golden</option>
+            </select>
+
+            <label for="fStatus">Estado Tarjeta *</label>
+            <select id="fStatus">
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+
+            <label>Foto de Perfil (Solo perfil, no va en tarjeta)</label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-dark btn-xs" style="flex:1" id="btnPickGallery">Elegir de Galería</button>
+              <button type="button" class="btn btn-dark btn-xs" style="flex:1" id="btnTakeSelfie">Tomar con Cámara</button>
+            </div>
+            <input type="file" id="galleryFileInput" accept="image/*" style="display:none" />
+            <input type="file" id="cameraFileInput" accept="image/*" capture="user" style="display:none" />
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div class="profile-photo-frame" style="width:52px;height:52px" id="formPhotoPreview"></div>
+              <div style="font-size:11px;color:var(--muted)" id="photoStatusText">Sin foto personalizada (usa avatar por defecto)</div>
+            </div>
+
+            <div class="ops-grid" style="gap:8px">
+              <div>
+                <label for="fInitial">Pts. Iniciales</label>
+                <input type="number" id="fInitial" value="50" min="0" />
+              </div>
+              <div>
+                <label for="fEarned">Pts. Ganados</label>
+                <input type="number" id="fEarned" value="0" min="0" />
+              </div>
+              <div>
+                <label for="fRedeemed">Pts. Canjeados</label>
+                <input type="number" id="fRedeemed" value="0" min="0" />
+              </div>
+              <div>
+                <label for="fLastDate">Última Visita *</label>
+                <input type="date" id="fLastDate" value="2026-12-10" />
+              </div>
+            </div>
+
+            <label for="fNotes">Notas / Observaciones</label>
+            <input type="text" id="fNotes" placeholder="Ej: Referido por..., vale provisional, etc." />
+
+            <div class="btn-row" style="margin-top:4px">
+              <button type="submit" class="btn btn-amber" style="flex:1" id="btnSaveMember">Guardar Socio y QR</button>
+              <button type="button" class="btn btn-dark" id="btnResetForm">Limpiar</button>
+            </div>
+            <div class="msg" id="formMsg"></div>
+          </form>
         </div>
-        <div class="feedback" id="exportFeedback"></div>
+
+        <div class="box">
+          <div class="box-title">Directorio de Socios</div>
+          <div class="box-sub">Saldo = Iniciales + Ganados - Canjeados • Inactividad calculada al día de hoy</div>
+          <input type="text" id="directoryFilter" placeholder="Filtrar por nombre, código o carné..." />
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Socio / Código</th>
+                  <th>Nivel / Estado</th>
+                  <th>Saldo</th>
+                  <th>Inactivo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="directoryBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="tab-section" id="tab-seguridad">
-      <div class="panel-box">
-        <div class="panel-title">Contraseña Interna y Conexión Supabase</div>
-        <div class="panel-desc">Sin bloqueo al iniciar. Configura tu contraseña interna cuando lo desees y sincroniza con Supabase.</div>
-        <div class="actions-grid">
-          <div class="action-card">
-            <div class="action-title">Contraseña Interna (Opcional)</div>
-            <label for="internalPass">Nueva contraseña interna</label>
-            <input type="password" id="internalPass" placeholder="Define tu clave interna" />
-            <button type="button" class="btn btn-amber" id="btnSavePass">Guardar Contraseña</button>
-            <div class="feedback" id="passFeedback"></div>
+    <!-- TAB 3: RESPALDO CSV / JSON -->
+    <section class="tab-panel" id="tab-respaldo">
+      <div class="ops-grid">
+        <div class="box">
+          <div class="box-title">Exportar Datos para Excel / Respaldo</div>
+          <div class="box-sub">Descarga todos los socios con sus puntos y días de inactividad calculados en formato CSV (compatible con Excel) o JSON (respaldo completo de la aplicación).</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-green" id="btnCsvOut">Exportar CSV (Excel)</button>
+            <button type="button" class="btn btn-cyan" id="btnJsonOut">Exportar JSON</button>
           </div>
-          <div class="action-card">
-            <div class="action-title">Credenciales Supabase</div>
-            <label for="sbUrl">Project URL</label>
-            <input type="text" id="sbUrl" />
-            <label for="sbKey">Anon / Publishable Key</label>
-            <input type="text" id="sbKey" />
-            <button type="button" class="btn btn-green" id="btnSaveSb">Guardar y Probar Nube</button>
-            <div class="feedback" id="sbFeedback"></div>
-          </div>
+          <div class="msg" id="exportMsg"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Importar CSV o JSON</div>
+          <div class="box-sub">Carga o sincroniza socios desde un archivo .csv o .json. Si el código de tarjeta ya existe, actualiza el perfil; si es nuevo, lo agrega.</div>
+          <input type="file" id="importFileInput" accept=".csv,.json,application/json,text/csv" />
+          <button type="button" class="btn btn-amber" id="btnImportRun">Importar Archivo</button>
+          <div class="msg" id="importMsg"></div>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    const DEFAULT_SB_URL = "https://avryhoxzyqgalxjkqpia.supabase.co";
-    const DEFAULT_SB_KEY = "sb_publishable_tamnZ6p1iAngQSYvEucg_6v0JoEBH";
-    const STORAGE_KEY = "novavision_9na_state_v2";
+    const DB_KEY = "novavision_9na_vision_v1";
+    const TODAY = "2026-12-10";
 
-    const initialState = {
+    const INITIAL_DATA = {
       selectedId: "m1",
+      editingId: null,
+      draftPhoto: "",
       members: [
         {
           id: "m1",
           code: "9V-GD-001",
           name: "Andy antela santisteban",
-          level: "Nivel Dorado",
-          status: "Activo",
           ci: "95062105803",
           phone: "52936808",
           group: "Ambos",
+          level: "Golden",
+          status: "Activo",
+          photo: "",
           initial: 500,
           earned: 100,
           redeemed: 0,
-          inactiveDays: 0,
-          lastActive: "2026-12-10",
-          lastGainDate: ""
+          lastDate: "2026-12-10",
+          lastGainDay: "",
+          notes: "Socio fundador"
         },
         {
           id: "m2",
-          code: "9V-GD-002",
-          name: "Socio Invitado VIP",
-          level: "Nivel Plata",
-          status: "Activo",
-          ci: "00000000000",
+          code: "9V-PL-2449",
+          name: "Ely garcia gonzalez",
+          ci: "73071929576",
           phone: "53820483",
-          group: "PC / PS4",
+          group: "Audiovisual",
+          level: "Plata",
+          status: "Activo",
+          photo: "",
           initial: 70,
           earned: 0,
           redeemed: 0,
-          inactiveDays: 0,
-          lastActive: "2026-12-10",
-          lastGainDate: ""
+          lastDate: "2026-12-10",
+          lastGainDay: "",
+          notes: ""
         }
       ]
     };
 
-    function loadState() {
+    function cloneSeed() {
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function loadDb() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(initialState);
-        const parsed = JSON.parse(raw);
-        if (!parsed.members || !parsed.members.length) return structuredClone(initialState);
-        return parsed;
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return cloneSeed();
+        const obj = JSON.parse(raw);
+        if (!obj || !Array.isArray(obj.members) || obj.members.length === 0) return cloneSeed();
+        return obj;
       } catch {
-        return structuredClone(initialState);
+        return cloneSeed();
       }
     }
 
-    let state = loadState();
+    let db = loadDb();
+    let streamHandle = null;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
     }
 
-    function getBalance(m) {
+    function balanceOf(m) {
       return Math.max(0, Number(m.initial || 0) + Number(m.earned || 0) - Number(m.redeemed || 0));
     }
 
-    function getSelectedMember() {
-      return state.members.find((m) => m.id === state.selectedId) || state.members[0];
+    function inactiveDaysOf(m) {
+      const ref = m.lastDate || TODAY;
+      const d1 = new Date(ref + "T00:00:00");
+      const d2 = new Date(TODAY + "T00:00:00");
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 0;
+      return Math.max(0, Math.round((d2 - d1) / 86400000));
+    }
+
+    function activeMember() {
+      return db.members.find((m) => m.id === db.selectedId) || db.members[0];
+    }
+
+    function tierClass(level) {
+      const lv = String(level || "").toLowerCase();
+      if (lv.indexOf("bronze") !== -1) return "tier-bronze";
+      if (lv.indexOf("plata") !== -1 || lv.indexOf("silver") !== -1) return "tier-plata";
+      return "tier-golden";
+    }
+
+    function tierTitle(level) {
+      const lv = String(level || "").toLowerCase();
+      if (lv.indexOf("bronze") !== -1) return "TARJETA DE MEMBRESÍA • BRONZE";
+      if (lv.indexOf("plata") !== -1 || lv.indexOf("silver") !== -1) return "TARJETA DE MEMBRESÍA • PLATA";
+      return "TARJETA DE MEMBRESÍA • GOLDEN";
+    }
+
+    function renderQrMatrixSvg(payloadText, size) {
+      const cells = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const isFinder = (r, c) => {
+        const boxes = [
+          [0, 0],
+          [0, cells - 7],
+          [cells - 7, 0]
+        ];
+        for (const [br, bc] of boxes) {
+          if (r >= br && r < br + 7 && c >= bc && c < bc + 7) {
+            const dr = r - br;
+            const dc = c - bc;
+            if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true;
+            if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true;
+            return false;
+          }
+        }
+        return null;
+      };
+
+      let rects = `<rect width="${cells}" height="${cells}" fill="#ffffff"/>`;
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const finder = isFinder(r, c);
+          let dark = false;
+          if (finder !== null) {
+            dark = finder;
+          } else {
+            const mix = (hash ^ Math.imul(r + 1, 2654435761) ^ Math.imul(c + 1, 2246822519)) >>> 0;
+            dark = (mix % 3) !== 0;
+          }
+          if (dark) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#060d18"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${cells} ${cells}" width="${size}" height="${size}" style="display:block;margin:0 auto;border-radius:4px;">${rects}</svg>`;
+    }
+
+    function avatarMarkup(m, sizePx) {
+      if (m.photo) {
+        return `<img src="${m.photo}" alt="${m.name}" style="width:${sizePx}px;height:${sizePx}px;object-fit:cover;border-radius:12px;" />`;
+      }
+      const isFemale = (m.name || "").toLowerCase().indexOf("ely") !== -1;
+      const bg = isFemale ? "#1e1b4b" : "#0c2438";
+      const accent = isFemale ? "#e879f9" : "#22d3ee";
+      return `<svg viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;">
+        <rect width="64" height="64" rx="12" fill="${bg}" />
+        <polygon points="15,24 22,8 31,22" fill="#ea580c" />
+        <polygon points="49,24 42,8 33,22" fill="#ea580c" />
+        <circle cx="32" cy="32" r="16" fill="#f97316" />
+        <circle cx="26.5" cy="30.5" r="2.8" fill="${accent}" />
+        <circle cx="37.5" cy="30.5" r="2.8" fill="${accent}" />
+        <polygon points="32,35 29.5,38.5 34.5,38.5" fill="#1e293b" />
+        <path d="M14 64 Q32 50 50 64 Z" fill="#1e293b" />
+      </svg>`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "tab-" + tabName);
+      });
+    }
+
+    function updateRedeemCalc() {
+      const m = activeMember();
+      const bal = balanceOf(m);
+      const buy = Math.max(0, Number(document.getElementById("buyInput").value || 0));
+      const pts = Math.max(0, Number(document.getElementById("redeemInput").value || 0));
+      const take = Math.min(pts, bal);
+      const cash = Math.max(0, buy - take);
+
+      document.getElementById("calcPts").textContent = take + " pts";
+      document.getElementById("calcBal").textContent = String(bal);
+      document.getElementById("calcCash").textContent = cash + " CUP";
     }
 
     function renderAll() {
-      const totalMembers = state.members.length;
-      const activeMembers = state.members.filter((m) => m.status === "Activo").length;
-      const totalCup = state.members.reduce((acc, m) => acc + getBalance(m), 0);
-      const totalRedeemed = state.members.reduce((acc, m) => acc + Number(m.redeemed || 0), 0);
-      const inactiveCount = state.members.filter((m) => Number(m.inactiveDays || 0) >= 90).length;
+      const total = db.members.length;
+      const activeCnt = db.members.filter((m) => m.status === "Activo").length;
+      const totalCup = db.members.reduce((acc, m) => acc + balanceOf(m), 0);
+      const totalRedeem = db.members.reduce((acc, m) => acc + Number(m.redeemed || 0), 0);
+      const inactiveCnt = db.members.filter((m) => inactiveDaysOf(m) >= 90).length;
 
-      document.getElementById("kpiMembersCount").textContent = totalMembers;
-      document.getElementById("kpiActiveCount").textContent = `${activeMembers} activos`;
-      document.getElementById("kpiTotalCup").textContent = `${totalCup} CUP`;
-      document.getElementById("kpiRedeemedPts").textContent = `${totalRedeemed} pts`;
-      document.getElementById("kpiInactiveCount").textContent = inactiveCount;
+      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiActive").textContent = activeCnt + " activos";
+      document.getElementById("kpiBalance").textContent = totalCup + " CUP";
+      document.getElementById("kpiRedeemed").textContent = totalRedeem + " pts";
+      document.getElementById("kpiInactive").textContent = String(inactiveCnt);
 
-      const filterText = (document.getElementById("memberSearch")?.value || "").toLowerCase().trim();
-      const filtered = state.members.filter(
-        (m) =>
-          !filterText ||
-          m.code.toLowerCase().includes(filterText) ||
-          m.name.toLowerCase().includes(filterText)
+      const q = (document.getElementById("searchMember").value || "").trim().toLowerCase();
+      const matches = db.members.filter(
+        (m) => !q || m.code.toLowerCase().indexOf(q) !== -1 || m.name.toLowerCase().indexOf(q) !== -1 || (m.ci || "").toLowerCase().indexOf(q) !== -1
       );
+      const optionsSource = matches.length ? matches : db.members;
 
-      const selector = document.getElementById("memberSelector");
-      selector.innerHTML = filtered
-        .map((m) => `<option value="${m.id}" ${m.id === state.selectedId ? "selected" : ""}>${m.code} — ${m.name}</option>`)
+      const sel = document.getElementById("selectMember");
+      sel.innerHTML = optionsSource
+        .map((m) => `<option value="${m.id}" ${m.id === db.selectedId ? "selected" : ""}>${m.code} — ${m.name} (${balanceOf(m)} CUP)</option>`)
         .join("");
 
-      const m = getSelectedMember();
-      const bal = getBalance(m);
-      document.getElementById("mCode").textContent = m.code;
-      document.getElementById("mLevel").textContent = m.level;
-      document.getElementById("mStatus").textContent = m.status;
-      document.getElementById("mName").textContent = m.name;
-      document.getElementById("mMeta").textContent = `Carné: ${m.ci} • Tel/WhatsApp: ${m.phone} • Grupo: ${m.group}`;
-      document.getElementById("mInitial").textContent = m.initial;
-      document.getElementById("mEarned").textContent = m.earned;
-      document.getElementById("mRedeemed").textContent = m.redeemed;
-      document.getElementById("mBalance").textContent = `${bal} CUP`;
-      document.getElementById("mInactiveDays").textContent = `${m.inactiveDays || 0} días`;
-      document.getElementById("mLastActive").textContent = `Días inactivo · ${m.lastActive || "Hoy"}`;
+      const m = activeMember();
+      db.selectedId = m.id;
+      const bal = balanceOf(m);
+      const inact = inactiveDaysOf(m);
 
-      updateRedeemSummary();
+      document.getElementById("activeProfilePhoto").innerHTML = avatarMarkup(m, 72);
+      document.getElementById("pCode").textContent = m.code;
+      document.getElementById("pLevel").textContent = m.level;
+      document.getElementById("pStatus").textContent = m.status;
+      document.getElementById("pName").textContent = m.name;
+      document.getElementById("pMeta").textContent = `Carné: ${m.ci || "—"} • Tel/WhatsApp: ${m.phone || "—"} • Grupo: ${m.group || "Ambos"}`;
 
-      const tbody = document.getElementById("membersDirectoryBody");
-      tbody.innerHTML = state.members
+      document.getElementById("sInitial").textContent = String(Number(m.initial || 0));
+      document.getElementById("sEarned").textContent = String(Number(m.earned || 0));
+      document.getElementById("sRedeemed").textContent = String(Number(m.redeemed || 0));
+      document.getElementById("sBalance").textContent = bal + " CUP";
+      document.getElementById("sInactive").textContent = inact + " días";
+      document.getElementById("sLastDate").textContent = "Última: " + (m.lastDate || TODAY);
+
+      const chip = document.getElementById("dailyStatusChip");
+      const doneToday = m.lastGainDay === TODAY;
+      chip.textContent = doneToday ? "Registrada hoy" : "Disponible hoy";
+      chip.className = doneToday ? "chip chip-amber" : "chip chip-green";
+
+      const tCls = tierClass(m.level);
+      const tLbl = tierTitle(m.level);
+      const frontEl = document.getElementById("cardFrontEl");
+      const backEl = document.getElementById("cardBackEl");
+      frontEl.className = "membership-card " + tCls;
+      backEl.className = "membership-card " + tCls;
+
+      document.getElementById("frontTierLabel").textContent = tLbl;
+      document.getElementById("frontCodePill").textContent = m.code;
+      document.getElementById("backTierLabel").textContent = tLbl;
+      document.getElementById("backNameVal").textContent = m.name;
+      document.getElementById("backCiVal").textContent = m.ci || "—";
+      document.getElementById("backCodeVal").textContent = m.code;
+      document.getElementById("memberQrSvgWrap").innerHTML = renderQrMatrixSvg("9NAVISION:" + m.code, 76);
+
+      document.getElementById("formPhotoPreview").innerHTML = avatarMarkup(
+        { name: document.getElementById("fName").value || m.name, photo: db.draftPhoto },
+        52
+      );
+
+      const filterTxt = (document.getElementById("directoryFilter").value || "").trim().toLowerCase();
+      const rows = db.members.filter(
+        (item) =>
+          !filterTxt ||
+          item.name.toLowerCase().indexOf(filterTxt) !== -1 ||
+          item.code.toLowerCase().indexOf(filterTxt) !== -1 ||
+          (item.ci || "").toLowerCase().indexOf(filterTxt) !== -1
+      );
+
+      document.getElementById("directoryBody").innerHTML = rows
         .map(
           (item) => `
           <tr>
-            <td><strong>${item.code}</strong></td>
-            <td>${item.name}</td>
-            <td>${item.level}</td>
-            <td>${getBalance(item)} CUP</td>
-            <td>${item.redeemed} pts</td>
-            <td><button type="button" class="btn btn-dark" onclick="selectMemberById('${item.id}')">Seleccionar</button></td>
+            <td>
+              <div style="display:flex;align-items:center">
+                <div style="width:34px;height:34px;border-radius:8px;overflow:hidden;margin-right:8px;flex-shrink:0">${avatarMarkup(item, 34)}</div>
+                <div>
+                  <div style="font-weight:800;color:var(--cyan)">${item.code}</div>
+                  <div style="font-weight:800">${item.name}</div>
+                  <div style="font-size:11px;color:var(--muted)">${item.group || "Ambos"} • Carné: ${item.ci || "—"}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="chip chip-amber">${item.level}</span><br/>
+              <span class="chip chip-green" style="margin-top:4px">${item.status}</span>
+            </td>
+            <td><strong>${balanceOf(item)} CUP</strong></td>
+            <td>${inactiveDaysOf(item)} d</td>
+            <td>
+              <div class="action-mini-group">
+                <button type="button" class="btn btn-cyan btn-xs" onclick="openMemberBox('${item.id}', true)">QR / Caja</button>
+                <button type="button" class="btn btn-dark btn-xs" onclick="startEditMember('${item.id}')">Editar</button>
+                <button type="button" class="btn btn-red btn-xs" onclick="deleteMemberItem('${item.id}')">Borrar</button>
+              </div>
+            </td>
           </tr>`
         )
         .join("");
 
-      saveState();
+      updateRedeemCalc();
+      saveDb();
     }
 
-    window.selectMemberById = function (id) {
-      state.selectedId = id;
-      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
-      document.querySelector('[data-tab="escanner"]').classList.add("active");
-      document.getElementById("tab-escanner").classList.add("active");
+    window.openMemberBox = function (id, goScanner) {
+      db.selectedId = id;
+      if (goScanner) switchTab("escanner");
       renderAll();
     };
 
-    function updateRedeemSummary() {
-      const m = getSelectedMember();
-      const bal = getBalance(m);
-      const ptsToUse = Math.max(0, Number(document.getElementById("redeemPtsInput").value || 0));
-      const purchaseAmt = Math.max(0, Number(document.getElementById("purchaseAmountInput").value || 0));
-      const discount = Math.min(ptsToUse, bal);
-      const cashDiff = Math.max(0, purchaseAmt - discount);
+    window.startEditMember = function (id) {
+      const m = db.members.find((x) => x.id === id);
+      if (!m) return;
+      db.editingId = m.id;
+      db.draftPhoto = m.photo || "";
+      document.getElementById("formModeTitle").textContent = "Editar Perfil de Socio";
+      document.getElementById("fCode").value = m.code;
+      document.getElementById("fName").value = m.name;
+      document.getElementById("fCi").value = m.ci || "";
+      document.getElementById("fPhone").value = m.phone || "";
+      document.getElementById("fGroup").value = m.group || "Ambos";
+      document.getElementById("fLevel").value = m.level || "Golden";
+      document.getElementById("fStatus").value = m.status || "Activo";
+      document.getElementById("fInitial").value = Number(m.initial || 0);
+      document.getElementById("fEarned").value = Number(m.earned || 0);
+      document.getElementById("fRedeemed").value = Number(m.redeemed || 0);
+      document.getElementById("fLastDate").value = m.lastDate || TODAY;
+      document.getElementById("fNotes").value = m.notes || "";
+      document.getElementById("photoStatusText").textContent = m.photo ? "Foto personalizada cargada" : "Sin foto personalizada";
+      switchTab("socios");
+      renderAll();
+    };
 
-      document.getElementById("sumPts").textContent = `${discount} pts`;
-      document.getElementById("sumBal").textContent = bal;
-      document.getElementById("sumCash").textContent = `${cashDiff} CUP`;
-    }
+    window.deleteMemberItem = function (id) {
+      if (db.members.length <= 1) {
+        alert("Debe quedar al menos un socio en el sistema.");
+        return;
+      }
+      db.members = db.members.filter((x) => x.id !== id);
+      if (db.selectedId === id) {
+        db.selectedId = db.members[0].id;
+      }
+      renderAll();
+    };
 
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
     });
 
-    document.getElementById("memberSelector").addEventListener("change", (e) => {
-      state.selectedId = e.target.value;
+    document.getElementById("selectMember").addEventListener("change", (e) => {
+      db.selectedId = e.target.value;
       renderAll();
     });
 
-    document.getElementById("memberSearch").addEventListener("input", renderAll);
-    document.getElementById("redeemPtsInput").addEventListener("input", updateRedeemSummary);
-    document.getElementById("purchaseAmountInput").addEventListener("input", updateRedeemSummary);
+    document.getElementById("searchMember").addEventListener("input", renderAll);
 
-    document.getElementById("btnStartCam").addEventListener("click", () => {
-      document.getElementById("qrStatusTitle").textContent = "Cámara activa (modo listo)";
-      document.getElementById("camFeedback").textContent = "Selecciona el socio en el buscador o ingresa el código.";
-    });
-
-    document.getElementById("btnStopCam").addEventListener("click", () => {
-      document.getElementById("qrStatusTitle").textContent = "Cámara detenida";
-      document.getElementById("camFeedback").textContent = "";
-    });
-
-    document.getElementById("btnAddGain").addEventListener("click", () => {
-      const pts = Math.max(0, Number(document.getElementById("dailyGainInput").value || 0));
-      const m = getSelectedMember();
-      if (!pts) return;
-      m.earned = Number(m.earned || 0) + pts;
-      m.lastActive = "Hoy";
+    document.getElementById("btnFindMember").addEventListener("click", () => {
+      const q = (document.getElementById("searchMember").value || "").trim().toLowerCase();
+      if (!q) return;
+      const hit = db.members.find(
+        (m) => m.code.toLowerCase().indexOf(q) !== -1 || m.name.toLowerCase().indexOf(q) !== -1 || (m.ci || "").toLowerCase().indexOf(q) !== -1
+      );
+      if (hit) {
+        db.selectedId = hit.id;
+        document.getElementById("camMsg").textContent = "Socio cargado: " + hit.code + " — " + hit.name;
+      } else {
+        document.getElementById("camMsg").textContent = "No se encontró socio con ese dato.";
+      }
       renderAll();
-      document.getElementById("gainFeedback").textContent = `Se sumaron +${pts} pts a ${m.name}.`;
     });
 
-    document.getElementById("btnConfirmRedeem").addEventListener("click", () => {
-      const m = getSelectedMember();
-      const bal = getBalance(m);
-      const ptsReq = Math.max(0, Number(document.getElementById("redeemPtsInput").value || 0));
-      const discount = Math.min(ptsReq, bal);
-      m.redeemed = Number(m.redeemed || 0) + discount;
-      m.lastActive = "Hoy";
+    document.getElementById("btnScanCode").addEventListener("click", () => {
+      const raw = (document.getElementById("manualQrInput").value || "").trim().replace(/^9NAVISION:/i, "").toLowerCase();
+      if (!raw) return;
+      const hit = db.members.find((m) => m.code.toLowerCase() === raw || m.code.toLowerCase().indexOf(raw) !== -1);
+      if (hit) {
+        db.selectedId = hit.id;
+        document.getElementById("camMsg").textContent = "QR leído → Abierto perfil de " + hit.name + " (" + hit.code + ")";
+      } else {
+        document.getElementById("camMsg").textContent = "Código QR no registrado.";
+      }
       renderAll();
-      document.getElementById("redeemFeedback").textContent = `Canjeados ${discount} pts.`;
     });
 
-    document.getElementById("btnEditProfile").addEventListener("click", () => {
-      const m = getSelectedMember();
-      const nuevoNombre = prompt("Nombre del socio:", m.name);
-      if (nuevoNombre && nuevoNombre.trim()) {
-        m.name = nuevoNombre.trim();
-        renderAll();
+    document.getElementById("btnCamStart").addEventListener("click", async () => {
+      const vid = document.getElementById("qrVideo");
+      const msg = document.getElementById("camMsg");
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          streamHandle = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          vid.srcObject = streamHandle;
+          vid.style.display = "block";
+          await vid.play();
+          document.getElementById("camStateTitle").textContent = "Cámara activa";
+          document.getElementById("camStateSub").textContent = "Enfoca el código QR del socio o usa el campo de código rápido.";
+          msg.textContent = "Cámara encendida.";
+        } else {
+          msg.textContent = "Usa el campo de código QR o el selector de socios.";
+        }
+      } catch {
+        msg.textContent = "Permiso de cámara no disponible; usa el campo de código QR o el selector.";
       }
     });
 
-    document.getElementById("btnPrintQr").addEventListener("click", () => {
-      window.print();
+    document.getElementById("btnCamStop").addEventListener("click", () => {
+      const vid = document.getElementById("qrVideo");
+      if (streamHandle) {
+        streamHandle.getTracks().forEach((t) => t.stop());
+        streamHandle = null;
+      }
+      vid.srcObject = null;
+      vid.style.display = "none";
+      document.getElementById("camStateTitle").textContent = "Cámara detenida";
+      document.getElementById("camStateSub").textContent = "Inicia la cámara para leer códigos QR al instante, o usa el selector y buscador manual debajo.";
+      document.getElementById("camMsg").textContent = "";
     });
 
-    document.getElementById("newMemberForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const code = document.getElementById("nmCode").value.trim();
-      const name = document.getElementById("nmName").value.trim();
-      const level = document.getElementById("nmLevel").value.trim() || "Nivel Dorado";
-      const initial = Math.max(0, Number(document.getElementById("nmInitial").value || 0));
-      if (!code || !name) return;
-
-      const id = "m_" + Date.now();
-      state.members.push({
-        id,
-        code,
-        name,
-        level,
-        status: "Activo",
-        ci: "N/A",
-        phone: "N/A",
-        group: "General",
-        initial,
-        earned: 0,
-        redeemed: 0,
-        inactiveDays: 0,
-        lastActive: "Hoy"
-      });
-      state.selectedId = id;
-      e.target.reset();
+    document.getElementById("btnSumGain").addEventListener("click", () => {
+      const pts = Number(document.getElementById("gainInput").value || 0);
+      const m = activeMember();
+      const fb = document.getElementById("gainMsg");
+      if (pts <= 0) {
+        fb.textContent = "Escribe una cantidad mayor a 0.";
+        return;
+      }
+      if (m.lastGainDay === TODAY) {
+        fb.textContent = "Solo se permite 1 ganancia de puntos por día para este socio.";
+        return;
+      }
+      m.earned = Number(m.earned || 0) + pts;
+      m.lastGainDay = TODAY;
+      m.lastDate = TODAY;
+      fb.textContent = "Sumados +" + pts + " pts a " + m.name + ".";
       renderAll();
     });
 
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state.members, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "9na-vision-socios.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      document.getElementById("exportFeedback").textContent = "Respaldo JSON descargado.";
+    document.getElementById("buyInput").addEventListener("input", updateRedeemCalc);
+    document.getElementById("redeemInput").addEventListener("input", updateRedeemCalc);
+
+    document.getElementById("btnDoRedeem").addEventListener("click", () => {
+      const m = activeMember();
+      const bal = balanceOf(m);
+      const buy = Math.max(0, Number(document.getElementById("buyInput").value || 0));
+      const pts = Math.max(0, Number(document.getElementById("redeemInput").value || 0));
+      const fb = document.getElementById("redeemMsg");
+      if (pts <= 0) {
+        fb.textContent = "Ingresa los puntos a canjear.";
+        return;
+      }
+      const take = Math.min(pts, bal);
+      const cash = Math.max(0, buy - take);
+      m.redeemed = Number(m.redeemed || 0) + take;
+      m.lastDate = TODAY;
+      fb.textContent = "Canjeados " + take + " pts · Cobrar en efectivo: " + cash + " CUP.";
+      renderAll();
     });
 
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      const rows = ["Codigo,Nombre,Nivel,Iniciales,Ganados,Canjeados,Saldo_CUP"];
-      state.members.forEach((m) => {
-        rows.push(`"${m.code}","${m.name}","${m.level}",${m.initial},${m.earned},${m.redeemed},${getBalance(m)}`);
+    document.getElementById("btnQuickEdit").addEventListener("click", () => {
+      window.startEditMember(activeMember().id);
+    });
+
+    document.getElementById("btnGoCard").addEventListener("click", () => {
+      document.getElementById("printCardArea").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnPrintMemberCard").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btnExportCardPng").addEventListener("click", () => {
+      const m = activeMember();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1020;
+      canvas.height = 340;
+      const ctx = canvas.getContext("2d");
+
+      const lv = String(m.level || "").toLowerCase();
+      const accent = lv.indexOf("bronze") !== -1 ? "#d97706" : lv.indexOf("plata") !== -1 ? "#cbd5e1" : "#facc15";
+
+      ctx.fillStyle = "#080c14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(16, 16, 476, 308);
+      ctx.fillStyle = accent;
+      ctx.font = "bold 15px system-ui, sans-serif";
+      ctx.fillText(tierTitle(m.level), 36, 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px system-ui, sans-serif";
+      ctx.fillText("9NA VISIÓN", 135, 155);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 14px system-ui, sans-serif";
+      ctx.fillText("AUDIOVISUAL • PC GAMES • PS4", 120, 185);
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillText("+53 53820483  •  Calle Camagüey / 11 y 13 apart 2 en bajo EDF 11402", 36, 298);
+
+      ctx.strokeRect(528, 16, 476, 308);
+      ctx.fillStyle = accent;
+      ctx.font = "bold 14px system-ui, sans-serif";
+      ctx.fillText(tierTitle(m.level), 548, 48);
+
+      const fields = [
+        ["NOMBRE Y APELLIDOS", m.name],
+        ["CARNÉ DE IDENTIDAD", m.ci || "—"],
+        ["NÚMERO DE CANJE / CÓDIGO", m.code]
+      ];
+      let yPos = 76;
+      fields.forEach(([lbl, val]) => {
+        ctx.fillStyle = accent;
+        ctx.font = "bold 10px system-ui, sans-serif";
+        ctx.fillText(lbl, 548, yPos);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(548, yPos + 5, 285, 28);
+        ctx.fillStyle = "#090d16";
+        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.fillText(String(val).slice(0, 32), 556, yPos + 24);
+        yPos += 54;
       });
-      const blob = new Blob([rows.join("
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(850, 82, 132, 132);
+      ctx.fillStyle = "#080c14";
+      ctx.font = "bold 14px system-ui, sans-serif";
+      ctx.fillText("QR", 905, 135);
+      ctx.font = "bold 12px system-ui, sans-serif";
+      ctx.fillText(m.code, 875, 160);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 9px system-ui, sans-serif";
+      ctx.fillText("CÓDIGO QR / ESCANEAR", 860, 226);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.fillText("• Tarjeta personal e intransferible vinculada al titular. Válida según reglamento.", 548, 302);
+
+      const link = document.createElement("a");
+      link.download = `tarjeta-9na-vision-${m.code}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      document.getElementById("cardExportMsg").textContent = "Tarjeta PNG exportada para " + m.name + ".";
+    });
+
+    function readImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        db.draftPhoto = String(ev.target.result || "");
+        document.getElementById("photoStatusText").textContent = "Foto lista para guardar en el perfil";
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("btnPickGallery").addEventListener("click", () => {
+      document.getElementById("galleryFileInput").click();
+    });
+
+    document.getElementById("btnTakeSelfie").addEventListener("click", () => {
+      document.getElementById("cameraFileInput").click();
+    });
+
+    document.getElementById("galleryFileInput").addEventListener("change", (e) => {
+      readImageFile(e.target.files && e.target.files[0]);
+    });
+
+    document.getElementById("cameraFileInput").addEventListener("change", (e) => {
+      readImageFile(e.target.files && e.target.files[0]);
+    });
+
+    function resetMemberForm() {
+      db.editingId = null;
+      db.draftPhoto = "";
+      document.getElementById("formModeTitle").textContent = "Nuevo Perfil de Socio";
+      document.getElementById("memberForm").reset();
+      document.getElementById("fInitial").value = "50";
+      document.getElementById("fEarned").value = "0";
+      document.getElementById("fRedeemed").value = "0";
+      document.getElementById("fLastDate").value = TODAY;
+      document.getElementById("photoStatusText").textContent = "Sin foto personalizada (usa avatar por defecto)";
+      document.getElementById("formMsg").textContent = "";
+      renderAll();
+    }
+
+    document.getElementById("btnResetForm").addEventListener("click", resetMemberForm);
+
+    document.getElementById("memberForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("fCode").value.trim();
+      const name = document.getElementById("fName").value.trim();
+      if (!code || !name) return;
+
+      const payload = {
+        code,
+        name,
+        ci: document.getElementById("fCi").value.trim() || "—",
+        phone: document.getElementById("fPhone").value.trim() || "—",
+        group: document.getElementById("fGroup").value,
+        level: document.getElementById("fLevel").value,
+        status: document.getElementById("fStatus").value,
+        photo: db.draftPhoto || "",
+        initial: Math.max(0, Number(document.getElementById("fInitial").value || 0)),
+        earned: Math.max(0, Number(document.getElementById("fEarned").value || 0)),
+        redeemed: Math.max(0, Number(document.getElementById("fRedeemed").value || 0)),
+        lastDate: document.getElementById("fLastDate").value || TODAY,
+        notes: document.getElementById("fNotes").value.trim()
+      };
+
+      if (db.editingId) {
+        const idx = db.members.findIndex((x) => x.id === db.editingId);
+        if (idx !== -1) {
+          db.members[idx] = Object.assign({}, db.members[idx], payload);
+          db.selectedId = db.members[idx].id;
+        }
+      } else {
+        const newId = "m_" + Date.now();
+        db.members.push(
+          Object.assign(
+            {
+              id: newId,
+              lastGainDay: ""
+            },
+            payload
+          )
+        );
+        db.selectedId = newId;
+      }
+
+      document.getElementById("formMsg").textContent = "Perfil y tarjeta QR guardados.";
+      db.editingId = null;
+      db.draftPhoto = "";
+      switchTab("escanner");
+      renderAll();
+    });
+
+    document.getElementById("directoryFilter").addEventListener("input", renderAll);
+
+    document.getElementById("btnCsvOut").addEventListener("click", () => {
+      const headers = ["Codigo", "Nombre", "Carne", "Telefono", "Grupo", "Nivel", "Estado", "Iniciales", "Ganados", "Canjeados", "Saldo_CUP", "Dias_Inactivo", "Ultima_Visita"];
+      const lines = [headers.join(",")];
+      db.members.forEach((m) => {
+        const vals = [
+          m.code,
+          m.name,
+          m.ci || "",
+          m.phone || "",
+          m.group || "Ambos",
+          m.level,
+          m.status,
+          Number(m.initial || 0),
+          Number(m.earned || 0),
+          Number(m.redeemed || 0),
+          balanceOf(m),
+          inactiveDaysOf(m),
+          m.lastDate || TODAY
+        ].map((v) => '"' + String(v).replace(/"/g, '""') + '"');
+        lines.push(vals.join(","));
+      });
+      const blob = new Blob([lines.join("
 ")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -929,38 +1724,90 @@
       a.download = "9na-vision-socios.csv";
       a.click();
       URL.revokeObjectURL(url);
-      document.getElementById("exportFeedback").textContent = "Respaldo CSV descargado.";
+      document.getElementById("exportMsg").textContent = "CSV descargado correctamente.";
     });
 
-    document.getElementById("btnSavePass").addEventListener("click", () => {
-      const val = document.getElementById("internalPass").value;
-      localStorage.setItem("novavision_internal_pass", val);
-      document.getElementById("passFeedback").textContent = val
-        ? "Contraseña interna guardada en el navegador."
-        : "Contraseña interna vacía.";
+    document.getElementById("btnJsonOut").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(db.members, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "9na-vision-respaldo.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("exportMsg").textContent = "JSON de respaldo descargado.";
     });
 
-    const sbUrlInput = document.getElementById("sbUrl");
-    const sbKeyInput = document.getElementById("sbKey");
-    sbUrlInput.value = localStorage.getItem("novavision_sb_url") || DEFAULT_SB_URL;
-    sbKeyInput.value = localStorage.getItem("novavision_sb_key") || DEFAULT_SB_KEY;
-
-    document.getElementById("btnSaveSb").addEventListener("click", async () => {
-      const url = sbUrlInput.value.trim().replace(/\/+$/, "");
-      const key = sbKeyInput.value.trim();
-      localStorage.setItem("novavision_sb_url", url);
-      localStorage.setItem("novavision_sb_key", key);
-      try {
-        const res = await fetch(`${url}/rest/v1/socios_9na_vision?select=*`, {
-          headers: { apikey: key, Authorization: `Bearer ${key}` }
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        document.getElementById("cloudBadge").textContent = "● Conectado a Supabase";
-        document.getElementById("sbFeedback").textContent = "Conexión verificada correctamente.";
-      } catch (err) {
-        document.getElementById("cloudBadge").textContent = "● Modo local";
-        document.getElementById("sbFeedback").textContent = "Sin conexión directa a tabla (" + err.message + ").";
+    document.getElementById("btnImportRun").addEventListener("click", () => {
+      const fileEl = document.getElementById("importFileInput");
+      const fb = document.getElementById("importMsg");
+      const file = fileEl.files && fileEl.files[0];
+      if (!file) {
+        fb.textContent = "Selecciona primero un archivo .csv o .json.";
+        return;
       }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const txt = String(ev.target.result || "").trim();
+        try {
+          let importedList = [];
+          if (file.name.toLowerCase().endsWith(".json") || txt.startsWith("[") || txt.startsWith("{")) {
+            const parsed = JSON.parse(txt);
+            importedList = Array.isArray(parsed) ? parsed : Array.isArray(parsed.members) ? parsed.members : [];
+          } else {
+            const rows = txt.split(/
+?
+/).filter((r) => r.trim().length > 0);
+            for (let i = 1; i < rows.length; i++) {
+              const cols = rows[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+              if (cols[0] && cols[1]) {
+                importedList.push({
+                  code: cols[0],
+                  name: cols[1],
+                  ci: cols[2] || "—",
+                  phone: cols[3] || "—",
+                  group: cols[4] || "Ambos",
+                  level: cols[5] || "Golden",
+                  status: cols[6] || "Activo",
+                  initial: Number(cols[7] || 0),
+                  earned: Number(cols[8] || 0),
+                  redeemed: Number(cols[9] || 0),
+                  lastDate: cols[12] || TODAY
+                });
+              }
+            }
+          }
+
+          if (!importedList.length) {
+            fb.textContent = "No se encontraron registros válidos en el archivo.";
+            return;
+          }
+
+          importedList.forEach((item) => {
+            const existingIdx = db.members.findIndex((x) => x.code.toLowerCase() === String(item.code || "").toLowerCase());
+            if (existingIdx !== -1) {
+              db.members[existingIdx] = Object.assign({}, db.members[existingIdx], item);
+            } else {
+              db.members.push(
+                Object.assign(
+                  {
+                    id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    photo: "",
+                    lastGainDay: ""
+                  },
+                  item
+                )
+              );
+            }
+          });
+
+          fb.textContent = "Importación completada (" + importedList.length + " socios procesados).";
+          renderAll();
+        } catch {
+          fb.textContent = "Error al leer el archivo.";
+        }
+      };
+      reader.readAsText(file);
     });
 
     renderAll();
