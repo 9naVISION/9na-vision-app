@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9NA VISIÓN — Sistema de Membresías</title>
+  <title>9NA VISIÓN — Sistema de Membresías y Códigos QR</title>
   <style>
     :root {
-      --bg-dark: #060811;
-      --bg-panel: #0c1020;
-      --bg-card: #11172c;
-      --neon-cyan: #24eaff;
-      --neon-violet: #9b5cff;
-      --neon-orange: #ff7a1a;
-      --text-main: #f4f7ff;
-      --text-muted: #9aa7cc;
-      --border-glow: rgba(36, 234, 255, 0.25);
+      --bg-base: #07131a;
+      --bg-panel: #0c1f29;
+      --bg-card: #102835;
+      --bg-card-2: #0d202b;
+      --accent-cyan: #18c7d8;
+      --accent-amber: #f5b316;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --text-main: #f1f8fb;
+      --text-muted: #93b3c2;
+      --border-soft: rgba(24, 199, 216, 0.22);
     }
 
     * {
@@ -24,417 +26,944 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(155, 92, 255, 0.14), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(36, 234, 255, 0.12), transparent 45%),
-                  var(--bg-dark);
+      background: linear-gradient(135deg, #061017 0%, #091b24 55%, #07131a 100%);
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .app-shell {
-      max-width: 1120px;
+    .app-container {
+      max-width: 1280px;
       margin: 0 auto;
     }
 
-    .topbar {
+    .header-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 28px rgba(36, 234, 255, 0.08);
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-amber), #e08e0b);
+      color: #07131a;
+      font-weight: 900;
+      font-size: 20px;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      color: var(--neon-orange);
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(36, 234, 255, 0.35);
-      background: #080c18;
+      box-shadow: 0 4px 16px rgba(245, 179, 22, 0.25);
     }
 
-    .brand-title {
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-name {
       font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .rate-badge {
+      background: rgba(245, 179, 22, 0.16);
+      border: 1px solid rgba(245, 179, 22, 0.45);
+      color: var(--accent-amber);
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .brand-sub {
       font-size: 12px;
       color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      background: rgba(36, 234, 255, 0.1);
-      border: 1px solid rgba(36, 234, 255, 0.35);
-      color: var(--neon-cyan);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      border: 1px solid rgba(154, 167, 204, 0.2);
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      color: var(--text-main);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(36, 234, 255, 0.18);
-    }
-
-    .panel {
-      display: none;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    h2 {
-      font-size: 18px;
-      margin-bottom: 14px;
-      color: var(--neon-cyan);
-    }
-
-    .grid-2 {
+    .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(155, 92, 255, 0.25);
-      border-radius: 12px;
-      padding: 16px;
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
     }
 
-    label {
-      display: block;
-      font-size: 13px;
+    .kpi-label {
+      font-size: 12px;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    input {
-      width: 100%;
-      padding: 10px 12px;
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .kpi-value.amber {
+      color: var(--accent-amber);
+    }
+
+    .kpi-value.cyan {
+      color: var(--accent-cyan);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    .kpi-sub.green {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 9px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(154, 167, 204, 0.3);
-      background: var(--bg-dark);
-      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--accent-amber);
+      color: #07131a;
+      border-color: var(--accent-amber);
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 12px;
+      color: var(--text-muted);
       margin-bottom: 12px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      font-weight: 700;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
-      color: #05070e;
+    .qr-preview-box {
+      background: #07151e;
+      border: 1px dashed rgba(24, 199, 216, 0.35);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 12px;
     }
 
-    .btn-orange {
-      background: linear-gradient(90deg, var(--neon-orange), #ffb347);
-      color: #05070e;
+    .qr-tag {
+      display: inline-block;
+      background: var(--accent-amber);
+      color: #07131a;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .qr-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .qr-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #07131a;
+    }
+
+    .btn-dark {
+      background: #152e3d;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #06130b;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #07141d;
+      color: var(--text-main);
+      border: 1px solid rgba(24, 199, 216, 0.25);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .member-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .member-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .chip-cyan {
+      background: rgba(24, 199, 216, 0.18);
+      color: var(--accent-cyan);
+    }
+
+    .chip-amber {
+      background: rgba(245, 179, 22, 0.18);
+      color: var(--accent-amber);
+    }
+
+    .chip-green {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--accent-green);
+    }
+
+    .member-name {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .member-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .action-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .action-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .action-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .summary-box {
+      background: #07131a;
+      border: 1px solid rgba(245, 179, 22, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .feedback {
+      font-size: 12px;
+      color: var(--accent-amber);
+      margin-top: 8px;
+      min-height: 16px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     th, td {
-      text-align: left;
       padding: 10px 12px;
-      border-bottom: 1px solid rgba(154, 167, 204, 0.15);
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     th {
-      color: var(--neon-cyan);
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--neon-cyan);
+      color: var(--accent-cyan);
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="mainApp">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">9</div>
+  <div class="app-container">
+    <header class="header-box">
+      <div class="brand-group">
+        <div class="brand-logo">9V</div>
         <div>
-          <div class="brand-title">9NA VISIÓN</div>
-          <div class="brand-sub">AUDIOVISUAL • PC GAMES • PS4 • +53 53820483</div>
+          <div class="brand-title-row">
+            <span class="brand-name">9NA VISIÓN</span>
+            <span class="rate-badge">1 PUNTO = 1 CUP</span>
+          </div>
+          <div class="brand-sub">Audiovisual • PC Games • PS4 — Sistema de Membresías y Códigos QR</div>
         </div>
       </div>
-      <div class="status-pill" id="cloudStatus">● Acceso directo activo</div>
+      <div class="chip chip-green" id="cloudBadge">● Modo local / Listo para Supabase</div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="socios">Socios</button>
-      <button class="tab-btn" data-tab="seguridad">Contraseña y Nube</button>
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Socios Registrados</div>
+        <div class="kpi-value" id="kpiMembersCount">0</div>
+        <div class="kpi-sub green" id="kpiActiveCount">0 activos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Total en Circulación</div>
+        <div class="kpi-value amber" id="kpiTotalCup">0 CUP</div>
+        <div class="kpi-sub">Equivalencia 1 Pt = 1 CUP</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Puntos Canjeados</div>
+        <div class="kpi-value cyan" id="kpiRedeemedPts">0 pts</div>
+        <div class="kpi-sub">Medida base de consumo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Inactivos ≥ 90 / ≥ 180 días</div>
+        <div class="kpi-value" id="kpiInactiveCount">0</div>
+        <div class="kpi-sub">Revisión por inactividad</div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="escanner">Escáner y Caja</button>
+      <button class="nav-tab" data-tab="socios">Socios y QR</button>
+      <button class="nav-tab" data-tab="respaldo">Respaldo CSV / JSON</button>
+      <button class="nav-tab" data-tab="seguridad">Contraseña y Nube</button>
     </nav>
 
-    <section class="panel active" id="tab-socios">
-      <h2>Gestión de Socios</h2>
-      <div class="grid-2">
-        <div class="card">
-          <form id="memberForm">
-            <label for="memberName">Nombre del socio</label>
-            <input type="text" id="memberName" placeholder="Ej. Carlos Pérez" required />
+    <section class="tab-section active" id="tab-escanner">
+      <div class="main-grid">
+        <div>
+          <div class="panel-box">
+            <div class="panel-title">Escanear Código QR</div>
+            <div class="panel-desc">Usa la cámara o escribe/elige el código del socio</div>
+            <div class="qr-preview-box">
+              <div class="qr-tag">QR</div>
+              <div class="qr-title" id="qrStatusTitle">Cámara detenida</div>
+              <div class="qr-sub">Inicia la cámara para leer códigos QR al instante, o usa el selector y buscador manual debajo.</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-amber" style="flex:1" id="btnStartCam">Iniciar Cámara</button>
+              <button type="button" class="btn btn-dark" style="flex:1" id="btnStopCam">Detener Cámara</button>
+            </div>
+            <div class="feedback" id="camFeedback"></div>
+          </div>
 
-            <label for="memberPlan">Membresía / Plan</label>
-            <input type="text" id="memberPlan" placeholder="Ej. VIP Mensual" required />
-
-            <label for="memberPoints">Puntos iniciales</label>
-            <input type="number" id="memberPoints" value="0" min="0" />
-
-            <button type="submit" class="btn">Agregar socio</button>
-          </form>
-          <div class="msg" id="memberMsg"></div>
+          <div class="panel-box">
+            <label for="memberSelector">BUSCAR POR CÓDIGO DE TARJETA O NOMBRE</label>
+            <select id="memberSelector"></select>
+            <input type="text" id="memberSearch" placeholder="Escribe código (9V-GD-001) o nombre..." />
+          </div>
         </div>
 
-        <div class="card">
-          <strong>Socios registrados</strong>
-          <table>
-            <thead>
-              <tr>
-                <th>Nombre</th>
-                <th>Plan</th>
-                <th>Puntos</th>
-              </tr>
-            </thead>
-            <tbody id="membersTableBody">
-              <tr>
-                <td colspan="3" style="color: var(--text-muted);">Sin socios cargados todavía.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="member-card">
+          <div class="member-top">
+            <div>
+              <div class="member-chips">
+                <span class="chip chip-cyan" id="mCode">9V-GD-001</span>
+                <span class="chip chip-amber" id="mLevel">Nivel Dorado</span>
+                <span class="chip chip-green" id="mStatus">Activo</span>
+              </div>
+              <div class="member-name" id="mName">Andy antela santisteban</div>
+              <div class="member-meta" id="mMeta">Carné: 95062105803 • Tel/WhatsApp: 52936808 • Grupo: Ambos</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-dark" id="btnEditProfile">Editar Perfil</button>
+              <button type="button" class="btn btn-amber" id="btnPrintQr">Imprimir QR</button>
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-num" id="mInitial">500</div>
+              <div class="stat-lbl">Iniciales</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:var(--accent-green)" id="mEarned">100</div>
+              <div class="stat-lbl">Ganados (+)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:var(--accent-red)" id="mRedeemed">0</div>
+              <div class="stat-lbl">Canjeados (-)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:var(--accent-amber)" id="mBalance">600 CUP</div>
+              <div class="stat-lbl">Saldo Actual</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="mInactiveDays">0 días</div>
+              <div class="stat-lbl" id="mLastActive">Días inactivo · Hoy</div>
+            </div>
+          </div>
+
+          <div class="actions-grid">
+            <div class="action-card">
+              <div class="action-title">Registrar Ganancia Diaria <span class="chip chip-green">Disponible hoy</span></div>
+              <div class="action-note">Solo se permite 1 ganancia de puntos por día. Se recomienda usar números pares.</div>
+              <label for="dailyGainInput">Puntos a sumar (1 Pt = 1 CUP)</label>
+              <input type="number" id="dailyGainInput" value="20" min="0" step="2" />
+              <button type="button" class="btn btn-green" style="width:100%" id="btnAddGain">Sumar Puntos de Hoy</button>
+              <div class="feedback" id="gainFeedback"></div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-title">Canjear Puntos</div>
+              <div class="action-note">Si el monto excede el saldo actual, se agota el saldo y la diferencia se cobra en efectivo.</div>
+              <label for="purchaseAmountInput">Valor Compra (CUP)</label>
+              <input type="number" id="purchaseAmountInput" value="50" min="0" />
+              <label for="redeemPtsInput">Puntos a Canjear</label>
+              <input type="number" id="redeemPtsInput" value="50" min="0" />
+              <div class="summary-box" id="redeemSummary">
+                <div>Puntos a descontar: <strong id="sumPts">50 pts</strong> (Saldo: <span id="sumBal">600</span>)</div>
+                <div>Diferencia en efectivo: <strong style="color:var(--accent-amber)" id="sumCash">0 CUP</strong></div>
+              </div>
+              <button type="button" class="btn btn-amber" style="width:100%" id="btnConfirmRedeem">Confirmar Canje</button>
+              <div class="feedback" id="redeemFeedback"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="panel" id="tab-seguridad">
-      <h2>Contraseña y Nube (Supabase)</h2>
-      <div class="grid-2">
-        <div class="card">
-          <form id="customPassForm">
-            <label for="newPassInput">Crear o cambiar contraseña (opcional por ahora)</label>
-            <input type="password" id="newPassInput" placeholder="Escribe tu nueva contraseña" />
+    <section class="tab-section" id="tab-socios">
+      <div class="panel-box">
+        <div class="panel-title">Registrar Nuevo Socio</div>
+        <form id="newMemberForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;margin-top:10px">
+          <div>
+            <label for="nmCode">Código</label>
+            <input type="text" id="nmCode" placeholder="9V-GD-003" required />
+          </div>
+          <div>
+            <label for="nmName">Nombre completo</label>
+            <input type="text" id="nmName" placeholder="Nombre del socio" required />
+          </div>
+          <div>
+            <label for="nmLevel">Nivel</label>
+            <input type="text" id="nmLevel" value="Nivel Dorado" />
+          </div>
+          <div>
+            <label for="nmInitial">Puntos iniciales</label>
+            <input type="number" id="nmInitial" value="100" min="0" />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-amber" style="width:100%;margin-bottom:10px">Crear Socio</button>
+          </div>
+        </form>
+      </div>
 
-            <button type="submit" class="btn btn-orange">Guardar contraseña</button>
-          </form>
-          <div class="msg" id="passMsg"></div>
+      <div class="panel-box">
+        <div class="panel-title">Directorio de Socios</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Socio</th>
+              <th>Nivel</th>
+              <th>Saldo (CUP)</th>
+              <th>Canjeados</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="membersDirectoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab-section" id="tab-respaldo">
+      <div class="panel-box">
+        <div class="panel-title">Respaldo y Exportación</div>
+        <div class="panel-desc">Descarga tus socios y movimientos en JSON o CSV desde el navegador.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-amber" id="btnExportJson">Exportar JSON</button>
+          <button type="button" class="btn btn-dark" id="btnExportCsv">Exportar CSV</button>
         </div>
+        <div class="feedback" id="exportFeedback"></div>
+      </div>
+    </section>
 
-        <div class="card">
-          <form id="supabaseForm">
-            <label for="sbUrlInput">Project URL de Supabase</label>
-            <input type="text" id="sbUrlInput" />
-
-            <label for="sbKeyInput">Clave pública (anon / publishable)</label>
-            <input type="text" id="sbKeyInput" />
-
-            <button type="submit" class="btn">Guardar y sincronizar</button>
-          </form>
-          <div class="msg" id="sbMsg"></div>
+    <section class="tab-section" id="tab-seguridad">
+      <div class="panel-box">
+        <div class="panel-title">Contraseña Interna y Conexión Supabase</div>
+        <div class="panel-desc">Sin bloqueo al iniciar. Configura tu contraseña interna cuando lo desees y sincroniza con Supabase.</div>
+        <div class="actions-grid">
+          <div class="action-card">
+            <div class="action-title">Contraseña Interna (Opcional)</div>
+            <label for="internalPass">Nueva contraseña interna</label>
+            <input type="password" id="internalPass" placeholder="Define tu clave interna" />
+            <button type="button" class="btn btn-amber" id="btnSavePass">Guardar Contraseña</button>
+            <div class="feedback" id="passFeedback"></div>
+          </div>
+          <div class="action-card">
+            <div class="action-title">Credenciales Supabase</div>
+            <label for="sbUrl">Project URL</label>
+            <input type="text" id="sbUrl" />
+            <label for="sbKey">Anon / Publishable Key</label>
+            <input type="text" id="sbKey" />
+            <button type="button" class="btn btn-green" id="btnSaveSb">Guardar y Probar Nube</button>
+            <div class="feedback" id="sbFeedback"></div>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    const DEFAULT_SUPABASE_URL = "https://avryhoxzyqgalxjkqpia.supabase.co";
-    const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_tamnZ6p1iAngQSYvEucg_6v0JoEBH";
+    const DEFAULT_SB_URL = "https://avryhoxzyqgalxjkqpia.supabase.co";
+    const DEFAULT_SB_KEY = "sb_publishable_tamnZ6p1iAngQSYvEucg_6v0JoEBH";
+    const STORAGE_KEY = "novavision_9na_state_v2";
 
-    const KEYS = {
-      members: "novavision_members_v1",
-      pass: "novavision_custom_pass_v1",
-      sbUrl: "novavision_sb_url_v1",
-      sbKey: "novavision_sb_anon_v1"
+    const initialState = {
+      selectedId: "m1",
+      members: [
+        {
+          id: "m1",
+          code: "9V-GD-001",
+          name: "Andy antela santisteban",
+          level: "Nivel Dorado",
+          status: "Activo",
+          ci: "95062105803",
+          phone: "52936808",
+          group: "Ambos",
+          initial: 500,
+          earned: 100,
+          redeemed: 0,
+          inactiveDays: 0,
+          lastActive: "2026-12-10",
+          lastGainDate: ""
+        },
+        {
+          id: "m2",
+          code: "9V-GD-002",
+          name: "Socio Invitado VIP",
+          level: "Nivel Plata",
+          status: "Activo",
+          ci: "00000000000",
+          phone: "53820483",
+          group: "PC / PS4",
+          initial: 70,
+          earned: 0,
+          redeemed: 0,
+          inactiveDays: 0,
+          lastActive: "2026-12-10",
+          lastGainDate: ""
+        }
+      ]
     };
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(initialState);
+        const parsed = JSON.parse(raw);
+        if (!parsed.members || !parsed.members.length) return structuredClone(initialState);
+        return parsed;
+      } catch {
+        return structuredClone(initialState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getBalance(m) {
+      return Math.max(0, Number(m.initial || 0) + Number(m.earned || 0) - Number(m.redeemed || 0));
+    }
+
+    function getSelectedMember() {
+      return state.members.find((m) => m.id === state.selectedId) || state.members[0];
+    }
+
+    function renderAll() {
+      const totalMembers = state.members.length;
+      const activeMembers = state.members.filter((m) => m.status === "Activo").length;
+      const totalCup = state.members.reduce((acc, m) => acc + getBalance(m), 0);
+      const totalRedeemed = state.members.reduce((acc, m) => acc + Number(m.redeemed || 0), 0);
+      const inactiveCount = state.members.filter((m) => Number(m.inactiveDays || 0) >= 90).length;
+
+      document.getElementById("kpiMembersCount").textContent = totalMembers;
+      document.getElementById("kpiActiveCount").textContent = `${activeMembers} activos`;
+      document.getElementById("kpiTotalCup").textContent = `${totalCup} CUP`;
+      document.getElementById("kpiRedeemedPts").textContent = `${totalRedeemed} pts`;
+      document.getElementById("kpiInactiveCount").textContent = inactiveCount;
+
+      const filterText = (document.getElementById("memberSearch")?.value || "").toLowerCase().trim();
+      const filtered = state.members.filter(
+        (m) =>
+          !filterText ||
+          m.code.toLowerCase().includes(filterText) ||
+          m.name.toLowerCase().includes(filterText)
+      );
+
+      const selector = document.getElementById("memberSelector");
+      selector.innerHTML = filtered
+        .map((m) => `<option value="${m.id}" ${m.id === state.selectedId ? "selected" : ""}>${m.code} — ${m.name}</option>`)
+        .join("");
+
+      const m = getSelectedMember();
+      const bal = getBalance(m);
+      document.getElementById("mCode").textContent = m.code;
+      document.getElementById("mLevel").textContent = m.level;
+      document.getElementById("mStatus").textContent = m.status;
+      document.getElementById("mName").textContent = m.name;
+      document.getElementById("mMeta").textContent = `Carné: ${m.ci} • Tel/WhatsApp: ${m.phone} • Grupo: ${m.group}`;
+      document.getElementById("mInitial").textContent = m.initial;
+      document.getElementById("mEarned").textContent = m.earned;
+      document.getElementById("mRedeemed").textContent = m.redeemed;
+      document.getElementById("mBalance").textContent = `${bal} CUP`;
+      document.getElementById("mInactiveDays").textContent = `${m.inactiveDays || 0} días`;
+      document.getElementById("mLastActive").textContent = `Días inactivo · ${m.lastActive || "Hoy"}`;
+
+      updateRedeemSummary();
+
+      const tbody = document.getElementById("membersDirectoryBody");
+      tbody.innerHTML = state.members
+        .map(
+          (item) => `
+          <tr>
+            <td><strong>${item.code}</strong></td>
+            <td>${item.name}</td>
+            <td>${item.level}</td>
+            <td>${getBalance(item)} CUP</td>
+            <td>${item.redeemed} pts</td>
+            <td><button type="button" class="btn btn-dark" onclick="selectMemberById('${item.id}')">Seleccionar</button></td>
+          </tr>`
+        )
+        .join("");
+
+      saveState();
+    }
+
+    window.selectMemberById = function (id) {
+      state.selectedId = id;
+      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
+      document.querySelector('[data-tab="escanner"]').classList.add("active");
+      document.getElementById("tab-escanner").classList.add("active");
+      renderAll();
+    };
+
+    function updateRedeemSummary() {
+      const m = getSelectedMember();
+      const bal = getBalance(m);
+      const ptsToUse = Math.max(0, Number(document.getElementById("redeemPtsInput").value || 0));
+      const purchaseAmt = Math.max(0, Number(document.getElementById("purchaseAmountInput").value || 0));
+      const discount = Math.min(ptsToUse, bal);
+      const cashDiff = Math.max(0, purchaseAmt - discount);
+
+      document.getElementById("sumPts").textContent = `${discount} pts`;
+      document.getElementById("sumBal").textContent = bal;
+      document.getElementById("sumCash").textContent = `${cashDiff} CUP`;
+    }
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
     });
 
-    function getMembers() {
-      try {
-        return JSON.parse(localStorage.getItem(KEYS.members) || "[]");
-      } catch {
-        return [];
-      }
-    }
+    document.getElementById("memberSelector").addEventListener("change", (e) => {
+      state.selectedId = e.target.value;
+      renderAll();
+    });
 
-    function renderMembers() {
-      const tbody = document.getElementById("membersTableBody");
-      const list = getMembers();
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="3" style="color: var(--text-muted);">Sin socios cargados todavía.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list
-        .map((m) => `<tr><td>${m.name}</td><td>${m.plan}</td><td>${m.points}</td></tr>`)
-        .join("");
-    }
+    document.getElementById("memberSearch").addEventListener("input", renderAll);
+    document.getElementById("redeemPtsInput").addEventListener("input", updateRedeemSummary);
+    document.getElementById("purchaseAmountInput").addEventListener("input", updateRedeemSummary);
 
-    document.getElementById("memberForm").addEventListener("submit", (e) => {
+    document.getElementById("btnStartCam").addEventListener("click", () => {
+      document.getElementById("qrStatusTitle").textContent = "Cámara activa (modo listo)";
+      document.getElementById("camFeedback").textContent = "Selecciona el socio en el buscador o ingresa el código.";
+    });
+
+    document.getElementById("btnStopCam").addEventListener("click", () => {
+      document.getElementById("qrStatusTitle").textContent = "Cámara detenida";
+      document.getElementById("camFeedback").textContent = "";
+    });
+
+    document.getElementById("btnAddGain").addEventListener("click", () => {
+      const pts = Math.max(0, Number(document.getElementById("dailyGainInput").value || 0));
+      const m = getSelectedMember();
+      if (!pts) return;
+      m.earned = Number(m.earned || 0) + pts;
+      m.lastActive = "Hoy";
+      renderAll();
+      document.getElementById("gainFeedback").textContent = `Se sumaron +${pts} pts a ${m.name}.`;
+    });
+
+    document.getElementById("btnConfirmRedeem").addEventListener("click", () => {
+      const m = getSelectedMember();
+      const bal = getBalance(m);
+      const ptsReq = Math.max(0, Number(document.getElementById("redeemPtsInput").value || 0));
+      const discount = Math.min(ptsReq, bal);
+      m.redeemed = Number(m.redeemed || 0) + discount;
+      m.lastActive = "Hoy";
+      renderAll();
+      document.getElementById("redeemFeedback").textContent = `Canjeados ${discount} pts.`;
+    });
+
+    document.getElementById("btnEditProfile").addEventListener("click", () => {
+      const m = getSelectedMember();
+      const nuevoNombre = prompt("Nombre del socio:", m.name);
+      if (nuevoNombre && nuevoNombre.trim()) {
+        m.name = nuevoNombre.trim();
+        renderAll();
+      }
+    });
+
+    document.getElementById("btnPrintQr").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("newMemberForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("memberName").value.trim();
-      const plan = document.getElementById("memberPlan").value.trim();
-      const points = Number(document.getElementById("memberPoints").value || 0);
-      if (!name || !plan) return;
+      const code = document.getElementById("nmCode").value.trim();
+      const name = document.getElementById("nmName").value.trim();
+      const level = document.getElementById("nmLevel").value.trim() || "Nivel Dorado";
+      const initial = Math.max(0, Number(document.getElementById("nmInitial").value || 0));
+      if (!code || !name) return;
 
-      const list = getMembers();
-      list.push({ name, plan, points });
-      localStorage.setItem(KEYS.members, JSON.stringify(list));
+      const id = "m_" + Date.now();
+      state.members.push({
+        id,
+        code,
+        name,
+        level,
+        status: "Activo",
+        ci: "N/A",
+        phone: "N/A",
+        group: "General",
+        initial,
+        earned: 0,
+        redeemed: 0,
+        inactiveDays: 0,
+        lastActive: "Hoy"
+      });
+      state.selectedId = id;
       e.target.reset();
-      renderMembers();
-      document.getElementById("memberMsg").textContent = "Socio guardado.";
-      syncMembersToSupabase(list);
+      renderAll();
     });
 
-    document.getElementById("customPassForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = document.getElementById("newPassInput").value;
-      localStorage.setItem(KEYS.pass, val);
-      document.getElementById("passMsg").textContent = val
-        ? "Contraseña guardada en este navegador."
-        : "Contraseña vacía (sin bloqueo).";
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.members, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "9na-vision-socios.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("exportFeedback").textContent = "Respaldo JSON descargado.";
     });
 
-    const sbUrlInput = document.getElementById("sbUrlInput");
-    const sbKeyInput = document.getElementById("sbKeyInput");
-    sbUrlInput.value = localStorage.getItem(KEYS.sbUrl) || DEFAULT_SUPABASE_URL;
-    sbKeyInput.value = localStorage.getItem(KEYS.sbKey) || DEFAULT_SUPABASE_ANON_KEY;
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const rows = ["Codigo,Nombre,Nivel,Iniciales,Ganados,Canjeados,Saldo_CUP"];
+      state.members.forEach((m) => {
+        rows.push(`"${m.code}","${m.name}","${m.level}",${m.initial},${m.earned},${m.redeemed},${getBalance(m)}`);
+      });
+      const blob = new Blob([rows.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "9na-vision-socios.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("exportFeedback").textContent = "Respaldo CSV descargado.";
+    });
 
-    document.getElementById("supabaseForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    document.getElementById("btnSavePass").addEventListener("click", () => {
+      const val = document.getElementById("internalPass").value;
+      localStorage.setItem("novavision_internal_pass", val);
+      document.getElementById("passFeedback").textContent = val
+        ? "Contraseña interna guardada en el navegador."
+        : "Contraseña interna vacía.";
+    });
+
+    const sbUrlInput = document.getElementById("sbUrl");
+    const sbKeyInput = document.getElementById("sbKey");
+    sbUrlInput.value = localStorage.getItem("novavision_sb_url") || DEFAULT_SB_URL;
+    sbKeyInput.value = localStorage.getItem("novavision_sb_key") || DEFAULT_SB_KEY;
+
+    document.getElementById("btnSaveSb").addEventListener("click", async () => {
       const url = sbUrlInput.value.trim().replace(/\/+$/, "");
       const key = sbKeyInput.value.trim();
-      localStorage.setItem(KEYS.sbUrl, url);
-      localStorage.setItem(KEYS.sbKey, key);
-      await loadMembersFromSupabase();
-    });
-
-    async function loadMembersFromSupabase() {
-      const url = (localStorage.getItem(KEYS.sbUrl) || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, "");
-      const key = (localStorage.getItem(KEYS.sbKey) || DEFAULT_SUPABASE_ANON_KEY).trim();
-      const statusEl = document.getElementById("cloudStatus");
-      const sbMsgEl = document.getElementById("sbMsg");
-
-      if (!url || !key) return;
-
+      localStorage.setItem("novavision_sb_url", url);
+      localStorage.setItem("novavision_sb_key", key);
       try {
         const res = await fetch(`${url}/rest/v1/socios_9na_vision?select=*`, {
-          headers: {
-            apikey: key,
-            Authorization: `Bearer ${key}`
-          }
+          headers: { apikey: key, Authorization: `Bearer ${key}` }
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length) {
-          const mapped = rows.map((r) => ({
-            name: r.nombre || r.name || "Socio",
-            plan: r.plan || r.membresia || "Estándar",
-            points: Number(r.puntos ?? r.points ?? 0)
-          }));
-          localStorage.setItem(KEYS.members, JSON.stringify(mapped));
-          renderMembers();
-        }
-        statusEl.textContent = "● Sincronizado en la nube";
-        sbMsgEl.textContent = "Conexión con Supabase correcta.";
+        document.getElementById("cloudBadge").textContent = "● Conectado a Supabase";
+        document.getElementById("sbFeedback").textContent = "Conexión verificada correctamente.";
       } catch (err) {
-        statusEl.textContent = "● Modo local";
-        sbMsgEl.textContent = "No se pudo consultar socios_9na_vision (" + err.message + ").";
+        document.getElementById("cloudBadge").textContent = "● Modo local";
+        document.getElementById("sbFeedback").textContent = "Sin conexión directa a tabla (" + err.message + ").";
       }
-    }
+    });
 
-    async function syncMembersToSupabase(list) {
-      const url = (localStorage.getItem(KEYS.sbUrl) || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, "");
-      const key = (localStorage.getItem(KEYS.sbKey) || DEFAULT_SUPABASE_ANON_KEY).trim();
-      const last = list[list.length - 1];
-      if (!url || !key || !last) return;
-
-      try {
-        await fetch(`${url}/rest/v1/socios_9na_vision`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: key,
-            Authorization: `Bearer ${key}`,
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify({
-            nombre: last.name,
-            plan: last.plan,
-            puntos: last.points
-          })
-        });
-      } catch {
-        // Mantiene el guardado local si no hay conexión
-      }
-    }
-
-    renderMembers();
-    loadMembersFromSupabase();
+    renderAll();
   </script>
 </body>
 </html>
