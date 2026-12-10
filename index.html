@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>9NA VISIÓN — Sistema de Membresías</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+
+    :root {
+
+      --bg-dark: #070914;
+
+      --bg-panel: #0e1326;
+
+      --bg-card: #131a33;
+
+      --neon-cyan: #24e6ff;
+
+      --neon-purple: #b84dff;
+
+      --neon-orange: #ff7a1a;
+
+      --text-main: #f4f7ff;
+
+      --text-muted: #9aa7cc;
+
+      --border-glow: rgba(36, 230, 255, 0.28);
+
+      --danger: #ff4766;
+
+      --success: #2ce69b;
+
+    }
+
+
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    }
+
+
+
+    body {
+
+      min-height: 100vh;
+
+      background-color: var(--bg-dark);
+
+      background-image:
+
+        radial-gradient(circle at 18% 12%, rgba(184, 77, 255, 0.22), transparent 36%),
+
+        radial-gradient(circle at 82% 18%, rgba(36, 230, 255, 0.20), transparent 38%),
+
+        radial-gradient(circle at 50% 88%, rgba(255, 122, 26, 0.16), transparent 42%),
+
+        linear-gradient(rgba(36, 230, 255, 0.04) 1px, transparent 1px),
+
+        linear-gradient(90deg, rgba(184, 77, 255, 0.04) 1px, transparent 1px);
+
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+
+      color: var(--text-main);
+
+      padding-bottom: 48px;
+
+    }
+
+
+
+    .container {
+
+      max-width: 1180px;
+
+      margin: 0 auto;
+
+      padding: 18px;
+
+    }
+
+
+
+    /* Pantalla de bloqueo inicial */
+
+    .lock-screen {
+
+      min-height: 92vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 16px;
+
+    }
+
+
+
+    .lock-box {
+
+      width: 100%;
+
+      max-width: 430px;
+
+      background: linear-gradient(160deg, rgba(19, 26, 51, 0.96), rgba(10, 14, 28, 0.98));
+
+      border: 1px solid var(--border-glow);
+
+      border-radius: 18px;
+
+      padding: 28px 24px;
+
+      box-shadow: 0 0 35px rgba(36, 230, 255, 0.14), 0 18px 45px rgba(0, 0, 0, 0.65);
+
+      text-align: center;
+
+    }
+
+
+
+    .brand-emblem {
+
+      width: 78px;
+
+      height: 78px;
+
+      margin: 0 auto 12px;
+
+      border-radius: 50%;
+
+      display: grid;
+
+      place-items: center;
+
+      background: linear-gradient(135deg, rgba(36, 230, 255, 0.18), rgba(184, 77, 255, 0.22));
+
+      border: 2px solid var(--neon-cyan);
+
+      box-shadow: 0 0 22px rgba(36, 230, 255, 0.35);
+
+      font-size: 34px;
+
+      font-weight: 900;
+
+      color: var(--neon-orange);
+
+      text-shadow: 0 0 12px rgba(255, 122, 26, 0.65);
+
+    }
+
+
+
+    .brand-title {
+
+      font-size: 26px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.5px;
+
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-orange));
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+    }
+
+
+
+    .brand-sub {
+
+      font-size: 12px;
+
+      color: var(--text-muted);
+
+      letter-spacing: 1px;
+
+      margin-top: 4px;
+
+      margin-bottom: 18px;
+
+    }
+
+
+
+    .avatars-strip {
+
+      display: flex;
+
+      gap: 10px;
+
+      justify-content: center;
+
+      margin-bottom: 18px;
+
+    }
+
+
+
+    .avatar-chip {
+
+      background: rgba(255, 255, 255, 0.04);
+
+      border: 1px solid rgba(184, 77, 255, 0.35);
+
+      border-radius: 999px;
+
+      padding: 6px 12px;
+
+      font-size: 12px;
+
+      color: var(--text-main);
+
+    }
+
+
+
+    /* Encabezado principal */
+
+    .topbar {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 14px;
+
+      background: linear-gradient(120deg, rgba(16, 22, 46, 0.94), rgba(26, 17, 48, 0.94));
+
+      border: 1px solid var(--border-glow);
+
+      border-radius: 16px;
+
+      padding: 14px 18px;
+
+      margin-bottom: 16px;
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+    }
+
+
+
+    .topbar-left {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+    }
+
+
+
+    .mini-logo {
+
+      width: 48px;
+
+      height: 48px;
+
+      border-radius: 12px;
+
+      display: grid;
+
+      place-items: center;
+
+      background: linear-gradient(135deg, rgba(36, 230, 255, 0.2), rgba(255, 122, 26, 0.22));
+
+      border: 1px solid var(--neon-cyan);
+
+      font-weight: 900;
+
+      font-size: 20px;
+
+      color: var(--neon-cyan);
+
+    }
+
+
+
+    .status-pill {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      font-size: 12px;
+
+      padding: 5px 10px;
+
+      border-radius: 999px;
+
+      background: rgba(44, 230, 155, 0.12);
+
+      color: var(--success);
+
+      border: 1px solid rgba(44, 230, 155, 0.35);
+
+      margin-right: 8px;
+
+    }
+
+
+
+    .status-pill.offline {
+
+      background: rgba(255, 122, 26, 0.14);
+
+      color: var(--neon-orange);
+
+      border-color: rgba(255, 122, 26, 0.4);
+
+    }
+
+
+
+    /* Navegación con pestaña Vincular */
+
+    .nav-tabs {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-bottom: 18px;
+
+    }
+
+
+
+    .tab-btn {
+
+      background: var(--bg-panel);
+
+      color: var(--text-muted);
+
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      padding: 10px 16px;
+
+      border-radius: 12px;
+
+      font-weight: 700;
+
+      font-size: 14px;
+
+      cursor: pointer;
+
+      transition: 0.2s ease;
+
+    }
+
+
+
+    .tab-btn:hover {
+
+      color: var(--text-main);
+
+      border-color: var(--neon-cyan);
+
+    }
+
+
+
+    .tab-btn.active {
+
+      color: #060913;
+
+      background: linear-gradient(90deg, var(--neon-cyan), #6ef1ff);
+
+      border-color: var(--neon-cyan);
+
+      box-shadow: 0 0 18px rgba(36, 230, 255, 0.35);
+
+    }
+
+
+
+    .tab-btn.link-tab.active {
+
+      color: #060913;
+
+      background: linear-gradient(90deg, var(--neon-orange), #ffb066);
+
+      border-color: var(--neon-orange);
+
+    }
+
+
+
+    .panel {
+
+      display: none;
+
+      background: linear-gradient(165deg, rgba(16, 22, 45, 0.95), rgba(10, 14, 28, 0.97));
+
+      border: 1px solid var(--border-glow);
+
+      border-radius: 16px;
+
+      padding: 20px;
+
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+
+    }
+
+
+
+    .panel.active {
+
+      display: block;
+
+    }
+
+
+
+    .section-title {
+
+      font-size: 18px;
+
+      font-weight: 800;
+
+      margin-bottom: 14px;
+
+      color: var(--neon-cyan);
+
+    }
+
+
+
+    .grid-2 {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+
+      gap: 16px;
+
+    }
+
+
+
+    .grid-3 {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+      gap: 14px;
+
+    }
+
+
+
+    .field {
+
+      margin-bottom: 12px;
+
+      text-align: left;
+
+    }
+
+
+
+    label {
+
+      display: block;
+
+      font-size: 12px;
+
+      color: var(--text-muted);
+
+      margin-bottom: 5px;
+
+      font-weight: 600;
+
+    }
+
+
+
+    input, select {
+
+      width: 100%;
+
+      padding: 10px 12px;
+
+      border-radius: 10px;
+
+      border: 1px solid rgba(36, 230, 255, 0.25);
+
+      background: rgba(6, 9, 20, 0.85);
+
+      color: var(--text-main);
+
+      font-size: 14px;
+
+      outline: none;
+
+    }
+
+
+
+    input:focus, select:focus {
+
+      border-color: var(--neon-cyan);
+
+      box-shadow: 0 0 0 2px rgba(36, 230, 255, 0.16);
+
+    }
+
+
+
+    .btn {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      padding: 10px 16px;
+
+      border-radius: 11px;
+
+      border: none;
+
+      font-weight: 700;
+
+      font-size: 14px;
+
+      cursor: pointer;
+
+      transition: 0.18s ease;
+
+    }
+
+
+
+    .btn-primary {
+
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+
+      color: #ffffff;
+
+    }
+
+
+
+    .btn-orange {
+
+      background: linear-gradient(90deg, var(--neon-orange), #ff9b42);
+
+      color: #090c16;
+
+    }
+
+
+
+    .btn-ghost {
+
+      background: rgba(255, 255, 255, 0.06);
+
+      color: var(--text-main);
+
+      border: 1px solid rgba(255, 255, 255, 0.16);
+
+    }
+
+
+
+    .btn-danger {
+
+      background: rgba(255, 71, 102, 0.16);
+
+      color: #ff8ca0;
+
+      border: 1px solid rgba(255, 71, 102, 0.45);
+
+    }
+
+
+
+    .btn:disabled {
+
+      opacity: 0.45;
+
+      cursor: not-allowed;
+
+    }
+
+
+
+    .stat-card {
+
+      background: rgba(255, 255, 255, 0.03);
+
+      border: 1px solid rgba(184, 77, 255, 0.25);
+
+      border-radius: 14px;
+
+      padding: 16px;
+
+    }
+
+
+
+    .stat-value {
+
+      font-size: 26px;
+
+      font-weight: 900;
+
+      color: var(--neon-cyan);
+
+      margin-top: 6px;
+
+    }
+
+
+
+    /* Tabla de socios */
+
+    .table-wrap {
+
+      overflow-x: auto;
+
+      margin-top: 14px;
+
+    }
+
+
+
+    table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      font-size: 13px;
+
+    }
+
+
+
+    th, td {
+
+      padding: 10px 12px;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+      text-align: left;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    th {
+
+      color: var(--neon-cyan);
+
+      background: rgba(36, 230, 255, 0.06);
+
+    }
+
+
+
+    .badge {
+
+      padding: 4px 10px;
+
+      border-radius: 999px;
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .badge-bronze { background: rgba(205, 127, 50, 0.22); color: #f3b172; border: 1px solid #cd7f32; }
+
+    .badge-plata  { background: rgba(192, 214, 235, 0.2);  color: #e4eef8; border: 1px solid #b8c7d9; }
+
+    .badge-golden { background: rgba(255, 204, 51, 0.22); color: #ffe07d; border: 1px solid #ffcc33; }
+
+
+
+    /* Tarjeta imprimible y exportable */
+
+    .card-export-stage {
+
+      background: #060913;
+
+      padding: 18px;
+
+      border-radius: 16px;
+
+      border: 1px dashed rgba(36, 230, 255, 0.35);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 14px;
+
+    }
+
+
+
+    .member-card {
+
+      width: 100%;
+
+      max-width: 440px;
+
+      border-radius: 18px;
+
+      padding: 18px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      border: 2px solid var(--neon-cyan);
+
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.65);
+
+    }
+
+
+
+    .member-card.tier-bronze {
+
+      background: linear-gradient(135deg, #1b120c, #3a2213 55%, #161b33);
+
+      border-color: #d9823b;
+
+    }
+
+
+
+    .member-card.tier-plata {
+
+      background: linear-gradient(135deg, #141a29, #2c3852 55%, #13182b);
+
+      border-color: #cfe0f5;
+
+    }
+
+
+
+    .member-card.tier-golden {
+
+      background: linear-gradient(135deg, #211906, #4b380c 55%, #151930);
+
+      border-color: #ffd447;
+
+    }
+
+
+
+    .card-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 12px;
+
+    }
+
+
+
+    .card-body {
+
+      display: flex;
+
+      gap: 14px;
+
+      align-items: center;
+
+    }
+
+
+
+    .member-photo {
+
+      width: 74px;
+
+      height: 74px;
+
+      border-radius: 14px;
+
+      object-fit: cover;
+
+      border: 2px solid var(--neon-cyan);
+
+      background: rgba(255, 255, 255, 0.06);
+
+      display: grid;
+
+      place-items: center;
+
+      font-size: 26px;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .qr-box {
+
+      background: #ffffff;
+
+      padding: 6px;
+
+      border-radius: 10px;
+
+      width: 84px;
+
+      height: 84px;
+
+      display: grid;
+
+      place-items: center;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .card-back {
+
+      width: 100%;
+
+      max-width: 440px;
+
+      border-radius: 18px;
+
+      padding: 16px 18px;
+
+      background: linear-gradient(145deg, #0d1224, #1c1333);
+
+      border: 1px solid rgba(184, 77, 255, 0.45);
+
+      font-size: 12px;
+
+      color: var(--text-muted);
+
+    }
+
+
+
+    /* Vista restringida del socio al escanear QR */
+
+    .member-scan-view {
+
+      max-width: 430px;
+
+      margin: 28px auto;
+
+      background: linear-gradient(160deg, #121830, #0b0f1f);
+
+      border: 2px solid var(--neon-cyan);
+
+      border-radius: 20px;
+
+      padding: 24px 20px;
+
+      box-shadow: 0 0 32px rgba(36, 230, 255, 0.2);
+
+      text-align: center;
+
+    }
+
+
+
+    .scan-metrics {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 12px;
+
+      margin: 16px 0;
+
+    }
+
+
+
+    .scan-box {
+
+      background: rgba(255, 255, 255, 0.04);
+
+      border: 1px solid rgba(36, 230, 255, 0.25);
+
+      border-radius: 12px;
+
+      padding: 12px;
+
+    }
+
+
+
+    .scan-box.redeem {
+
+      border-color: rgba(255, 122, 26, 0.45);
+
+    }
+
+
+
+    .msg {
+
+      margin-top: 10px;
+
+      font-size: 13px;
+
+      min-height: 18px;
+
+    }
+
+    .msg.ok { color: var(--success); }
+
+    .msg.err { color: var(--danger); }
+
+
+
+    .hidden { display: none !important; }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <!-- VISTA EXCLUSIVA DEL SOCIO AL ESCANEAR SU QR (?socio=CODIGO) -->
+
+  <div id="memberScanScreen" class="member-scan-view hidden">
+
+    <div style="font-size:12px; letter-spacing:1.4px; color:var(--neon-cyan); font-weight:800;">9NA VISIÓN • CONSULTA DE SOCIO</div>
+
+    <div style="margin:14px auto; width:96px; height:96px; border-radius:18px; overflow:hidden; border:2px solid var(--neon-purple); display:grid; place-items:center; background:rgba(255,255,255,0.05);" id="scanPhotoWrap">
+
+      <span style="font-size:36px;">🦊</span>
+
+    </div>
+
+    <h2 id="scanName" style="font-size:22px; margin-bottom:4px;">—</h2>
+
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+
+      Código: <strong id="scanCode" style="color:var(--neon-cyan);">—</strong> • Nivel: <span id="scanTier" class="badge badge-bronze">Bronze</span>
+
+    </div>
+
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+
+      Última llegada: <strong id="scanLastVisit" style="color:var(--text-main);">—</strong>
+
+    </div>
+
+
+
+    <div class="scan-metrics">
+
+      <div class="scan-box">
+
+        <div style="font-size:11px; color:var(--text-muted);">PUNTOS ACUMULADOS / DISPONIBLES</div>
+
+        <div id="scanAvailable" style="font-size:26px; font-weight:900; color:var(--neon-cyan); margin-top:4px;">0</div>
+
+      </div>
+
+      <div class="scan-box redeem">
+
+        <div style="font-size:11px; color:var(--text-muted);">PUNTOS POR CANJEAR</div>
+
+        <div id="scanRedeemable" style="font-size:26px; font-weight:900; color:var(--neon-orange); margin-top:4px;">0</div>
+
+      </div>
+
+    </div>
+
+
+
+    <div style="font-size:12px; color:var(--text-muted); margin-top:12px;">
+
+      Audiovisual • PC Games • PS4 • +53 53820483
+
+    </div>
+
+  </div>
+
+
+
+  <!-- PANTALLA DE BLOQUEO INICIAL -->
+
+  <div id="lockScreen" class="lock-screen">
+
+    <div class="lock-box">
+
+      <div class="brand-emblem">9</div>
+
+      <div class="brand-title">9NA VISIÓN</div>
+
+      <div class="brand-sub">AUDIOVISUAL • PC GAMES • PS4 • +53 53820483</div>
+
+      <div class="avatars-strip">
+
+        <span class="avatar-chip">🦊 Avatar Neon</span>
+
+        <span class="avatar-chip">🐺 Avatar Táctico</span>
+
+      </div>
+
+      <form id="unlockForm">
+
+        <div class="field">
+
+          <label for="unlockPassword">Contraseña de acceso</label>
+
+          <input type="password" id="unlockPassword" placeholder="Ingresa tu contraseña" required autocomplete="current-password" />
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Entrar al sistema</button>
+
+      </form>
+
+      <div id="unlockMsg" class="msg"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- APLICACIÓN PRINCIPAL -->
+
+  <div id="appShell" class="container hidden">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <div class="mini-logo">9</div>
+
+        <div>
+
+          <div style="font-weight:900; font-size:18px; letter-spacing:0.8px;">9NA VISIÓN — MEMBRESÍAS</div>
+
+          <div style="font-size:12px; color:var(--text-muted);">Puesto principal & sincronización en la nube • +53 53820483</div>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <span id="cloudStatus" class="status-pill offline">● Verificando nube...</span>
+
+        <span id="sessionRoleBadge" class="badge badge-golden">Admin</span>
+
+        <button id="lockNowBtn" class="btn btn-ghost" style="margin-left:8px; padding:7px 12px;">Bloquear</button>
+
+      </div>
+
+    </header>
+
+
+
+    <nav class="nav-tabs">
+
+      <button class="tab-btn active" data-tab="panelSocios">Socios y Alta</button>
+
+      <button class="tab-btn" data-tab="panelPuntos">Puntos y Canjes</button>
+
+      <button class="tab-btn" data-tab="panelTarjetas">Tarjetas y Exportar</button>
+
+      <button class="tab-btn link-tab" data-tab="panelVincular">Vincular</button>
+
+      <button class="tab-btn" data-tab="panelSeguridad">Contraseña y Nube</button>
+
+    </nav>
+
+
+
+    <!-- 1. SOCIOS Y ALTA -->
+
+    <section id="panelSocios" class="panel active">
+
+      <div class="grid-3" style="margin-bottom:18px;">
+
+        <div class="stat-card">
+
+          <div style="font-size:12px; color:var(--text-muted);">TOTAL DE SOCIOS</div>
+
+          <div id="statTotalMembers" class="stat-value">0</div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div style="font-size:12px; color:var(--text-muted);">PUNTOS DISPONIBLES</div>
+
+          <div id="statTotalPoints" class="stat-value">0</div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div style="font-size:12px; color:var(--text-muted);">NIVEL GOLDEN</div>
+
+          <div id="statGoldenCount" class="stat-value">0</div>
+
+        </div>
+
+      </div>
+
+
+
+      <h2 class="section-title">Registrar nuevo socio (el código único se genera al finalizar)</h2>
+
+      <form id="memberForm" class="grid-2">
+
+        <div class="field">
+
+          <label for="nombreApellidos">Nombre y apellidos *</label>
+
+          <input type="text" id="nombreApellidos" required placeholder="Ej. Carlos Pérez López" />
+
+        </div>
+
+        <div class="field">
+
+          <label for="carneIdentidad">Carnet de identidad *</label>
+
+          <input type="text" id="carneIdentidad" required placeholder="Ej. 95062112345" />
+
+        </div>
+
+        <div class="field">
+
+          <label for="telefono">Teléfono</label>
+
+          <input type="text" id="telefono" placeholder="Ej. +53 55555555" />
+
+        </div>
+
+        <div class="field">
+
+          <label for="grupoSocio">Grupo *</label>
+
+          <select id="grupoSocio">
+
+            <option value="Juegos">Juegos</option>
+
+            <option value="Audiovisuales">Audiovisuales</option>
+
+            <option value="Ambos">Ambos</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="puntosIniciales">Puntos iniciales</label>
+
+          <input type="number" id="puntosIniciales" value="0" min="0" />
+
+        </div>
+
+        <div class="field">
+
+          <label for="fotoInput">Foto del socio (opcional)</label>
+
+          <input type="file" id="fotoInput" accept="image/*" />
+
+        </div>
+
+        <div style="grid-column: 1 / -1; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+
+          <button type="submit" id="saveMemberBtn" class="btn btn-primary">Finalizar y generar código único</button>
+
+          <span id="memberFormMsg" class="msg"></span>
+
+        </div>
+
+      </form>
+
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Código</th>
+
+              <th>Socio</th>
+
+              <th>Grupo</th>
+
+              <th>Nivel</th>
+
+              <th>Disponible</th>
+
+              <th>Por canjear</th>
+
+              <th>Última visita</th>
+
+              <th>Acciones</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="membersTableBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 2. PUNTOS Y CANJES -->
+
+    <section id="panelPuntos" class="panel">
+
+      <h2 class="section-title">Registrar visita, sumar puntos o canjear (avanza a Plata / Golden por puntos canjeados)</h2>
+
+      <form id="pointsForm" class="grid-2">
+
+        <div class="field">
+
+          <label for="selectSocioPuntos">Seleccionar socio</label>
+
+          <select id="selectSocioPuntos"></select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="tipoMovimiento">Operación</label>
+
+          <select id="tipoMovimiento">
+
+            <option value="sumar">Sumar puntos ganados y marcar visita hoy</option>
+
+            <option value="canjear">Canjear puntos (impulsa progreso de nivel)</option>
+
+            <option value="visita">Solo registrar visita de hoy</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label for="cantidadPuntos">Cantidad de puntos</label>
+
+          <input type="number" id="cantidadPuntos" value="10" min="0" />
+
+        </div>
+
+        <div class="field">
+
+          <label for="fechaVisitaInput">Fecha de llegada / visita</label>
+
+          <input type="date" id="fechaVisitaInput" />
+
+        </div>
+
+        <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center;">
+
+          <button type="submit" id="applyPointsBtn" class="btn btn-orange">Aplicar movimiento en la nube</button>
+
+          <span id="pointsMsg" class="msg"></span>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+
+    <!-- 3. TARJETAS Y EXPORTAR A IMAGEN -->
+
+    <section id="panelTarjetas" class="panel">
+
+      <h2 class="section-title">Tarjeta de membresía (Bronze, Plata, Golden) y exportación a imagen</h2>
+
+      <div class="field" style="max-width:360px;">
+
+        <label for="selectSocioTarjeta">Socio a previsualizar</label>
+
+        <select id="selectSocioTarjeta"></select>
+
+      </div>
+
+
+
+      <div class="card-export-stage">
+
+        <div id="exportCanvasArea" style="display:flex; flex-direction:column; gap:12px; align-items:center; width:100%;">
+
+          <div id="visualCard" class="member-card tier-bronze">
+
+            <div class="card-top">
+
+              <div>
+
+                <div style="font-size:11px; letter-spacing:1.2px; color:var(--neon-cyan); font-weight:800;">9NA VISIÓN • MEMBRESÍA</div>
+
+                <div id="cardTierLabel" style="font-size:16px; font-weight:900; margin-top:2px;">NIVEL BRONZE</div>
+
+              </div>
+
+              <div style="font-size:22px; font-weight:900; color:var(--neon-orange);">9</div>
+
+            </div>
+
+
+
+            <div class="card-body">
+
+              <div id="cardPhotoBox" class="member-photo">🦊</div>
+
+              <div style="flex:1; min-width:0;">
+
+                <div id="cardName" style="font-size:16px; font-weight:800; margin-bottom:3px;">Nombre del Socio</div>
+
+                <div style="font-size:12px; color:var(--text-muted);">Código: <strong id="cardCode" style="color:#fff;">—</strong></div>
+
+                <div style="font-size:12px; color:var(--text-muted);">Grupo: <span id="cardGroup">—</span></div>
+
+                <div style="font-size:12px; color:var(--text-muted);">Saldo: <strong id="cardPoints" style="color:var(--neon-cyan);">0 pts</strong></div>
+
+              </div>
+
+              <div class="qr-box">
+
+                <img id="cardQrImg" alt="QR Socio" width="72" height="72" />
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="card-back">
+
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#fff; margin-bottom:4px;">
+
+              <span>9NA VISIÓN • DORSO REACONDICIONADO</span>
+
+              <span>+53 53820483</span>
+
+            </div>
+
+            <div>Audiovisual • PC Games • PS4. Escanea el código QR para consultar tu estado de puntos y última llegada.</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+
+          <button id="exportCardPngBtn" class="btn btn-primary">Exportar tarjeta como imagen (PNG)</button>
+
+          <button id="copyScanLinkBtn" class="btn btn-ghost">Copiar enlace QR del socio</button>
+
+        </div>
+
+        <div id="exportMsg" class="msg"></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 4. PESTAÑA VINCULAR -->
+
+    <section id="panelVincular" class="panel">
+
+      <h2 class="section-title">Vincular dispositivo o socio/colaborador (modo online)</h2>
+
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+
+        Usa esta sección para enlazar en línea tu teléfono Android o el equipo de un futuro socio/colaborador con tu base de datos en la nube, definiendo su rol.
+
+      </p>
+
+
+
+      <div class="grid-2">
+
+        <div class="stat-card">
+
+          <h3 style="font-size:15px; margin-bottom:10px; color:var(--neon-orange);">Generar pase de vinculación</h3>
+
+          <div class="field">
+
+            <label for="linkLabel">Nombre del dispositivo o persona</label>
+
+            <input type="text" id="linkLabel" placeholder="Ej. Mi Android / Socio Turno Tarde" />
+
+          </div>
+
+          <div class="field">
+
+            <label for="linkRole">Rol asignado</label>
+
+            <select id="linkRole">
+
+              <option value="Operador">Operador (Caja, QR y consulta — sin borrar/administrar clave)</option>
+
+              <option value="Administrador">Administrador (Acceso completo)</option>
+
+            </select>
+
+          </div>
+
+          <button id="generateLinkBtn" class="btn btn-orange">Generar enlace de vinculación</button>
+
+          <div id="generatedLinkBox" style="margin-top:12px; font-size:12px; word-break:break-all; color:var(--neon-cyan);"></div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+          <h3 style="font-size:15px; margin-bottom:10px; color:var(--neon-cyan);">Dispositivos / accesos vinculados</h3>
+
+          <div id="linkedDevicesList" style="font-size:13px; color:var(--text-muted);">Sin accesos adicionales registrados aún.</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 5. CONTRASEÑA Y NUBE -->
+
+    <section id="panelSeguridad" class="panel">
+
+      <h2 class="section-title">Cambiar contraseña de acceso y configuración de Supabase</h2>
+
+      <div class="grid-2">
+
+        <form id="changePassForm" class="stat-card">
+
+          <h3 style="font-size:15px; margin-bottom:10px;">Cambiar contraseña</h3>
+
+          <div class="field">
+
+            <label for="currentPassInput">Contraseña actual</label>
+
+            <input type="password" id="currentPassInput" required />
+
+          </div>
+
+          <div class="field">
+
+            <label for="newPassInput">Nueva contraseña</label>
+
+            <input type="password" id="newPassInput" required minlength="4" />
+
+          </div>
+
+          <button type="submit" id="saveNewPassBtn" class="btn btn-primary">Guardar nueva contraseña</button>
+
+          <div id="passMsg" class="msg"></div>
+
+        </form>
+
+
+
+        <div class="stat-card">
+
+          <h3 style="font-size:15px; margin-bottom:10px;">Conexión Supabase</h3>
+
+          <div class="field">
+
+            <label for="sbUrlInput">Project URL</label>
+
+            <input type="text" id="sbUrlInput" placeholder="https://tu-proyecto.supabase.co" />
+
+          </div>
+
+          <div class="field">
+
+            <label for="sbAnonInput">Clave pública (anon / publishable)</label>
+
+            <input type="password" id="sbAnonInput" placeholder="Pega aquí tu clave pública anon" />
+
+          </div>
+
+          <button id="saveSbConfigBtn" class="btn btn-ghost">Guardar y reconectar Supabase</button>
+
+          <div id="sbConfigMsg" class="msg"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+
+  <script>
+
+    // Sustituye estos dos valores públicos por los de tu proyecto en Supabase:
+
+    const DEFAULT_SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+
+    const DEFAULT_SUPABASE_ANON_KEY = "PEGA_AQUI_TU_ANON_PUBLIC_KEY";
+
+
+
+    // Clave inicial acordada: JDAE.3008 (almacenada como hash SHA-256)
+
+    const INITIAL_PASS_HASH = "8c563a8497976b74446f4e48be4258d917464e736cb66be9439e05d43d70d8d1";
+
+
+
+    const STORAGE_KEYS = {
+
+      passHash: "novavision_pass_hash_v1",
+
+      sbUrl: "novavision_sb_url_v1",
+
+      sbAnon: "novavision_sb_anon_v1",
+
+      role: "novavision_active_role_v1",
+
+      devices: "novavision_linked_devices_v1"
+
+    };
+
+
+
+    let members = [];
+
+    let currentPhotoBase64 = "";
+
+
+
+    async function sha256Hex(text) {
+
+      const data = new TextEncoder().encode(text);
+
+      const digest = await crypto.subtle.digest("SHA-256", data);
+
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+    }
+
+
+
+    function getPassHash() {
+
+      return localStorage.getItem(STORAGE_KEYS.passHash) || INITIAL_PASS_HASH;
+
+    }
+
+
+
+    function getSupabaseClient() {
+
+      const url = (localStorage.getItem(STORAGE_KEYS.sbUrl) || DEFAULT_SUPABASE_URL).trim();
+
+      const key = (localStorage.getItem(STORAGE_KEYS.sbAnon) || DEFAULT_SUPABASE_ANON_KEY).trim();
+
+      if (!url.startsWith("http") || !key || key.includes("PEGA_AQUI")) {
+
+        return null;
+
+      }
+
+      return window.supabase.createClient(url, key);
+
+    }
+
+
+
+    function computeTier(redeemedPoints) {
+
+      const redeemed = Number(redeemedPoints || 0);
+
+      if (redeemed >= 200) return "Golden";
+
+      if (redeemed >= 80) return "Plata";
+
+      return "Bronze";
+
+    }
+
+
+
+    function generateUniqueCode(existingCodes) {
+
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+      let code = "";
+
+      let tries = 0;
+
+      do {
+
+        let partA = "";
+
+        let partB = "";
+
+        for (let i = 0; i < 4; i++) partA += chars[Math.floor(Math.random() * chars.length)];
+
+        for (let j = 0; j < 4; j++) partB += chars[Math.floor(Math.random() * chars.length)];
+
+        code = `NV9-${partA}-${partB}`;
+
+        tries++;
+
+      } while (existingCodes.has(code) && tries < 50);
+
+      return code;
+
+    }
+
+
+
+    function qrUrlForMember(code) {
+
+      const baseUrl = `${window.location.origin}${window.location.pathname}?socio=${encodeURIComponent(code)}`;
+
+      return `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(baseUrl)}`;
+
+    }
+
+
+
+    async function checkMemberScanMode() {
+
+      const params = new URLSearchParams(window.location.search);
+
+      const code = params.get("socio");
+
+      if (!code) return false;
+
+
+
+      document.getElementById("lockScreen").classList.add("hidden");
+
+      document.getElementById("appShell").classList.add("hidden");
+
+      document.getElementById("memberScanScreen").classList.remove("hidden");
+
+
+
+      const sb = getSupabaseClient();
+
+      if (!sb) {
+
+        document.getElementById("scanName").textContent = "Configuración pendiente";
+
+        return true;
+
+      }
+
+
+
+      const { data, error } = await sb
+
+        .from("socios_9na_vision")
+
+        .select("*")
+
+        .eq("codigo_tarjeta", code)
+
+        .maybeSingle();
+
+
+
+      if (error || !data) {
+
+        document.getElementById("scanName").textContent = "Socio no encontrado";
+
+        document.getElementById("scanCode").textContent = code;
+
+        return true;
+
+      }
+
+
+
+      document.getElementById("scanName").textContent = data.nombre_apellidos;
+
+      document.getElementById("scanCode").textContent = data.codigo_tarjeta;
+
+      document.getElementById("scanLastVisit").textContent = data.ultima_visita || "Sin registro aún";
+
+      document.getElementById("scanAvailable").textContent = Number(data.saldo_puntos || 0);
+
+      document.getElementById("scanRedeemable").textContent = Number(data.saldo_puntos || 0);
+
+
+
+      const tierBadge = document.getElementById("scanTier");
+
+      const tier = data.nivel || computeTier(data.puntos_canjeados);
+
+      tierBadge.textContent = tier;
+
+      tierBadge.className = `badge badge-${tier.toLowerCase()}`;
+
+
+
+      if (data.foto_base64) {
+
+        document.getElementById("scanPhotoWrap").innerHTML = `<img src="${data.foto_base64}" alt="Foto" style="width:100%; height:100%; object-fit:cover;" />`;
+
+      }
+
+      return true;
+
+    }
+
+
+
+    async function loadMembers() {
+
+      const sb = getSupabaseClient();
+
+      const statusEl = document.getElementById("cloudStatus");
+
+      if (!sb) {
+
+        statusEl.textContent = "● Configura URL y anon key en Contraseña y Nube";
+
+        statusEl.className = "status-pill offline";
+
+        renderMembersUI();
+
+        return;
+
+      }
+
+
+
+      const { data, error } = await sb
+
+        .from("socios_9na_vision")
+
+        .select("*")
+
+        .order("creado_en", { ascending: false });
+
+
+
+      if (error) {
+
+        statusEl.textContent = "● Error de conexión Supabase";
+
+        statusEl.className = "status-pill offline";
+
+        return;
+
+      }
+
+
+
+      statusEl.textContent = "● Sincronizado en la nube";
+
+      statusEl.className = "status-pill";
+
+      members = data || [];
+
+      renderMembersUI();
+
+    }
+
+
+
+    function renderMembersUI() {
+
+      const role = localStorage.getItem(STORAGE_KEYS.role) || "Administrador";
+
+      const isAdmin = role === "Administrador";
+
+      document.getElementById("sessionRoleBadge").textContent = role;
+
+      document.getElementById("saveNewPassBtn").disabled = !isAdmin;
+
+      document.getElementById("saveSbConfigBtn").disabled = !isAdmin;
+
+
+
+      document.getElementById("statTotalMembers").textContent = members.length;
+
+      document.getElementById("statTotalPoints").textContent = members.reduce((acc, m) => acc + Number(m.saldo_puntos || 0), 0);
+
+      document.getElementById("statGoldenCount").textContent = members.filter(m => (m.nivel || "").toLowerCase() === "golden").length;
+
+
+
+      const tbody = document.getElementById("membersTableBody");
+
+      tbody.innerHTML = "";
+
+      members.forEach(m => {
+
+        const tier = m.nivel || computeTier(m.puntos_canjeados);
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+
+          <td><strong>${m.codigo_tarjeta}</strong></td>
+
+          <td>${m.nombre_apellidos}</td>
+
+          <td>${m.grupo || "Juegos"}</td>
+
+          <td><span class="badge badge-${tier.toLowerCase()}">${tier}</span></td>
+
+          <td>${Number(m.saldo_puntos || 0)}</td>
+
+          <td>${Number(m.saldo_puntos || 0)}</td>
+
+          <td>${m.ultima_visita || "—"}</td>
+
+          <td>
+
+            <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="selectMemberForCard('${m.id}')">Tarjeta</button>
+
+          </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+      });
+
+
+
+      const opts = members.map(m => `<option value="${m.id}">${m.codigo_tarjeta} — ${m.nombre_apellidos}</option>`).join("");
+
+      const selPoints = document.getElementById("selectSocioPuntos");
+
+      const selCard = document.getElementById("selectSocioTarjeta");
+
+      const prevCardId = selCard.value;
+
+      selPoints.innerHTML = opts || `<option value="">Sin socios registrados</option>`;
+
+      selCard.innerHTML = opts || `<option value="">Sin socios registrados</option>`;
+
+      if (prevCardId && members.some(m => String(m.id) === String(prevCardId))) {
+
+        selCard.value = prevCardId;
+
+      }
+
+      renderSelectedCard();
+
+    }
+
+
+
+    window.selectMemberForCard = function(id) {
+
+      document.getElementById("selectSocioTarjeta").value = id;
+
+      renderSelectedCard();
+
+      document.querySelector('[data-tab="panelTarjetas"]').click();
+
+    };
+
+
+
+    function renderSelectedCard() {
+
+      const id = document.getElementById("selectSocioTarjeta").value;
+
+      const m = members.find(x => String(x.id) === String(id));
+
+      const cardEl = document.getElementById("visualCard");
+
+      const tier = m ? (m.nivel || computeTier(m.puntos_canjeados)) : "Bronze";
+
+      cardEl.className = `member-card tier-${tier.toLowerCase()}`;
+
+      document.getElementById("cardTierLabel").textContent = `NIVEL ${tier.toUpperCase()}`;
+
+
+
+      if (!m) {
+
+        document.getElementById("cardName").textContent = "Sin socio seleccionado";
+
+        document.getElementById("cardCode").textContent = "—";
+
+        document.getElementById("cardGroup").textContent = "—";
+
+        document.getElementById("cardPoints").textContent = "0 pts";
+
+        document.getElementById("cardPhotoBox").innerHTML = "🦊";
+
+        document.getElementById("cardQrImg").removeAttribute("src");
+
+        return;
+
+      }
+
+
+
+      document.getElementById("cardName").textContent = m.nombre_apellidos;
+
+      document.getElementById("cardCode").textContent = m.codigo_tarjeta;
+
+      document.getElementById("cardGroup").textContent = m.grupo || "Juegos";
+
+      document.getElementById("cardPoints").textContent = `${Number(m.saldo_puntos || 0)} pts`;
+
+      document.getElementById("cardPhotoBox").innerHTML = m.foto_base64
+
+        ? `<img src="${m.foto_base64}" alt="Foto" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" />`
+
+        : "🦊";
+
+      document.getElementById("cardQrImg").src = qrUrlForMember(m.codigo_tarjeta);
+
+    }
+
+
+
+    document.getElementById("fotoInput").addEventListener("change", (e) => {
+
+      const file = e.target.files[0];
+
+      if (!file) {
+
+        currentPhotoBase64 = "";
+
+        return;
+
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => { currentPhotoBase64 = reader.result; };
+
+      reader.readAsDataURL(file);
+
+    });
+
+
+
+    document.getElementById("memberForm").addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const msgEl = document.getElementById("memberFormMsg");
+
+      const sb = getSupabaseClient();
+
+      if (!sb) {
+
+        msgEl.textContent = "Primero configura Supabase en la pestaña Contraseña y Nube.";
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      const initPts = Math.max(0, Number(document.getElementById("puntosIniciales").value || 0));
+
+      const existingCodes = new Set(members.map(m => m.codigo_tarjeta));
+
+      const codigoUnico = generateUniqueCode(existingCodes);
+
+
+
+      const payload = {
+
+        codigo_tarjeta: codigoUnico,
+
+        nombre_apellidos: document.getElementById("nombreApellidos").value.trim(),
+
+        carne_identidad: document.getElementById("carneIdentidad").value.trim(),
+
+        telefono: document.getElementById("telefono").value.trim() || null,
+
+        grupo: document.getElementById("grupoSocio").value,
+
+        nivel: "Bronze",
+
+        estado: "Activa",
+
+        puntos_iniciales: initPts,
+
+        puntos_ganados: 0,
+
+        puntos_canjeados: 0,
+
+        saldo_puntos: initPts,
+
+        ultima_visita: new Date().toISOString().slice(0, 10),
+
+        foto_base64: currentPhotoBase64 || null
+
+      };
+
+
+
+      const { error } = await sb.from("socios_9na_vision").insert([payload]);
+
+      if (error) {
+
+        msgEl.textContent = `Error al guardar: ${error.message}`;
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      msgEl.textContent = `Socio guardado con código único: ${codigoUnico}`;
+
+      msgEl.className = "msg ok";
+
+      e.target.reset();
+
+      currentPhotoBase64 = "";
+
+      await loadMembers();
+
+    });
+
+
+
+    document.getElementById("pointsForm").addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const msgEl = document.getElementById("pointsMsg");
+
+      const sb = getSupabaseClient();
+
+      const id = document.getElementById("selectSocioPuntos").value;
+
+      const member = members.find(m => String(m.id) === String(id));
+
+      if (!sb || !member) return;
+
+
+
+      const op = document.getElementById("tipoMovimiento").value;
+
+      const qty = Math.max(0, Number(document.getElementById("cantidadPuntos").value || 0));
+
+      const visitDate = document.getElementById("fechaVisitaInput").value || new Date().toISOString().slice(0, 10);
+
+
+
+      let ganados = Number(member.puntos_ganados || 0);
+
+      let canjeados = Number(member.puntos_canjeados || 0);
+
+      let saldo = Number(member.saldo_puntos || 0);
+
+
+
+      if (op === "sumar") {
+
+        ganados += qty;
+
+        saldo += qty;
+
+      } else if (op === "canjear") {
+
+        if (qty > saldo) {
+
+          msgEl.textContent = "El socio no tiene suficientes puntos disponibles para canjear.";
+
+          msgEl.className = "msg err";
+
+          return;
+
+        }
+
+        saldo -= qty;
+
+        canjeados += qty;
+
+      }
+
+
+
+      const nuevoNivel = computeTier(canjeados);
+
+
+
+      const { error } = await sb
+
+        .from("socios_9na_vision")
+
+        .update({
+
+          puntos_ganados: ganados,
+
+          puntos_canjeados: canjeados,
+
+          saldo_puntos: saldo,
+
+          nivel: nuevoNivel,
+
+          ultima_visita: visitDate,
+
+          actualizado_en: new Date().toISOString()
+
+        })
+
+        .eq("id", member.id);
+
+
+
+      if (error) {
+
+        msgEl.textContent = `Error: ${error.message}`;
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      msgEl.textContent = `Actualizado (${member.codigo_tarjeta}) • Nivel: ${nuevoNivel} • Saldo: ${saldo}`;
+
+      msgEl.className = "msg ok";
+
+      await loadMembers();
+
+    });
+
+
+
+    document.getElementById("selectSocioTarjeta").addEventListener("change", renderSelectedCard);
+
+
+
+    document.getElementById("exportCardPngBtn").addEventListener("click", () => {
+
+      const msgEl = document.getElementById("exportMsg");
+
+      const id = document.getElementById("selectSocioTarjeta").value;
+
+      const member = members.find(m => String(m.id) === String(id));
+
+      if (!member) {
+
+        msgEl.textContent = "Selecciona primero un socio para exportar su tarjeta.";
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = 960;
+
+      canvas.height = 600;
+
+      const ctx = canvas.getContext("2d");
+
+
+
+      const grad = ctx.createLinearGradient(0, 0, 960, 600);
+
+      grad.addColorStop(0, "#090d1e");
+
+      grad.addColorStop(0.55, "#191233");
+
+      grad.addColorStop(1, "#0b172a");
+
+      ctx.fillStyle = grad;
+
+      ctx.fillRect(0, 0, 960, 600);
+
+
+
+      const tier = member.nivel || computeTier(member.puntos_canjeados);
+
+      const accent = tier === "Golden" ? "#ffd447" : tier === "Plata" ? "#cfe0f5" : "#ff8b3d";
+
+
+
+      ctx.strokeStyle = accent;
+
+      ctx.lineWidth = 6;
+
+      ctx.strokeRect(24, 24, 912, 552);
+
+
+
+      ctx.fillStyle = "#24e6ff";
+
+      ctx.font = "bold 24px sans-serif";
+
+      ctx.fillText("9NA VISIÓN • MEMBRESÍA OFICIAL", 58, 82);
+
+
+
+      ctx.fillStyle = accent;
+
+      ctx.font = "bold 30px sans-serif";
+
+      ctx.fillText(`NIVEL ${tier.toUpperCase()}`, 58, 124);
+
+
+
+      ctx.fillStyle = "#ffffff";
+
+      ctx.font = "bold 36px sans-serif";
+
+      ctx.fillText(member.nombre_apellidos, 58, 225);
+
+
+
+      ctx.fillStyle = "#b8c7d9";
+
+      ctx.font = "24px sans-serif";
+
+      ctx.fillText(`Código: ${member.codigo_tarjeta}`, 58, 278);
+
+      ctx.fillText(`Grupo: ${member.grupo || "Juegos"}`, 58, 318);
+
+      ctx.fillText(`Saldo disponible: ${Number(member.saldo_puntos || 0)} pts`, 58, 358);
+
+
+
+      ctx.fillStyle = "#9aa7cc";
+
+      ctx.font = "20px sans-serif";
+
+      ctx.fillText("Audiovisual • PC Games • PS4 • +53 53820483", 58, 524);
+
+
+
+      const qrImg = document.getElementById("cardQrImg");
+
+      if (qrImg && qrImg.complete && qrImg.naturalWidth > 0) {
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillRect(680, 175, 210, 210);
+
+        ctx.drawImage(qrImg, 690, 185, 190, 190);
+
+      }
+
+
+
+      const link = document.createElement("a");
+
+      link.download = `tarjeta-9na-vision-${member.codigo_tarjeta}.png`;
+
+      link.href = canvas.toDataURL("image/png");
+
+      link.click();
+
+
+
+      msgEl.textContent = `Tarjeta exportada como PNG (${member.codigo_tarjeta}).`;
+
+      msgEl.className = "msg ok";
+
+    });
+
+
+
+    document.getElementById("copyScanLinkBtn").addEventListener("click", () => {
+
+      const msgEl = document.getElementById("exportMsg");
+
+      const id = document.getElementById("selectSocioTarjeta").value;
+
+      const member = members.find(m => String(m.id) === String(id));
+
+      if (!member) return;
+
+      const url = `${window.location.origin}${window.location.pathname}?socio=${encodeURIComponent(member.codigo_tarjeta)}`;
+
+      navigator.clipboard?.writeText(url);
+
+      msgEl.textContent = `Enlace QR copiado: ${url}`;
+
+      msgEl.className = "msg ok";
+
+    });
+
+
+
+    // Pestaña Vincular
+
+    function renderLinkedDevices() {
+
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.devices) || "[]");
+
+      const wrap = document.getElementById("linkedDevicesList");
+
+      if (!list.length) {
+
+        wrap.textContent = "Sin accesos adicionales registrados aún.";
+
+        return;
+
+      }
+
+      wrap.innerHTML = list.map((d, idx) => `
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+
+          <div>
+
+            <strong style="color:#fff;">${d.label}</strong> • <span style="color:var(--neon-cyan);">${d.role}</span>
+
+          </div>
+
+          <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="revokeDevice(${idx})">Revocar</button>
+
+        </div>
+
+      `).join("");
+
+    }
+
+
+
+    window.revokeDevice = function(idx) {
+
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.devices) || "[]");
+
+      list.splice(idx, 1);
+
+      localStorage.setItem(STORAGE_KEYS.devices, JSON.stringify(list));
+
+      renderLinkedDevices();
+
+    };
+
+
+
+    document.getElementById("generateLinkBtn").addEventListener("click", () => {
+
+      const label = document.getElementById("linkLabel").value.trim() || "Dispositivo Vinculado";
+
+      const role = document.getElementById("linkRole").value;
+
+      const token = Math.random().toString(36).substring(2, 10).toUpperCase();
+
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.devices) || "[]");
+
+      list.push({ label, role, token });
+
+      localStorage.setItem(STORAGE_KEYS.devices, JSON.stringify(list));
+
+      renderLinkedDevices();
+
+
+
+      const linkUrl = `${window.location.origin}${window.location.pathname}?vincular=${token}&rol=${encodeURIComponent(role)}`;
+
+      document.getElementById("generatedLinkBox").textContent = `Enlace de vinculación (${role}): ${linkUrl}`;
+
+    });
+
+
+
+    // Contraseña y configuración Supabase
+
+    document.getElementById("unlockForm").addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const inputPass = document.getElementById("unlockPassword").value;
+
+      const hash = await sha256Hex(inputPass);
+
+      const msgEl = document.getElementById("unlockMsg");
+
+
+
+      if (hash !== getPassHash()) {
+
+        msgEl.textContent = "Contraseña incorrecta.";
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("vincular") && params.get("rol")) {
+
+        localStorage.setItem(STORAGE_KEYS.role, params.get("rol"));
+
+      } else if (!localStorage.getItem(STORAGE_KEYS.role)) {
+
+        localStorage.setItem(STORAGE_KEYS.role, "Administrador");
+
+      }
+
+
+
+      document.getElementById("lockScreen").classList.add("hidden");
+
+      document.getElementById("appShell").classList.remove("hidden");
+
+      document.getElementById("fechaVisitaInput").value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("sbUrlInput").value = localStorage.getItem(STORAGE_KEYS.sbUrl) || (DEFAULT_SUPABASE_URL.includes("PEGA_AQUI") ? "" : DEFAULT_SUPABASE_URL);
+
+      document.getElementById("sbAnonInput").value = localStorage.getItem(STORAGE_KEYS.sbAnon) || (DEFAULT_SUPABASE_ANON_KEY.includes("PEGA_AQUI") ? "" : DEFAULT_SUPABASE_ANON_KEY);
+
+      renderLinkedDevices();
+
+      await loadMembers();
+
+    });
+
+
+
+    document.getElementById("lockNowBtn").addEventListener("click", () => {
+
+      document.getElementById("unlockPassword").value = "";
+
+      document.getElementById("appShell").classList.add("hidden");
+
+      document.getElementById("lockScreen").classList.remove("hidden");
+
+    });
+
+
+
+    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const msgEl = document.getElementById("passMsg");
+
+      const currentHash = await sha256Hex(document.getElementById("currentPassInput").value);
+
+      const newPass = document.getElementById("newPassInput").value;
+
+
+
+      if (currentHash !== getPassHash()) {
+
+        msgEl.textContent = "La contraseña actual no coincide.";
+
+        msgEl.className = "msg err";
+
+        return;
+
+      }
+
+
+
+      const newHash = await sha256Hex(newPass);
+
+      localStorage.setItem(STORAGE_KEYS.passHash, newHash);
+
+      msgEl.textContent = "Contraseña actualizada correctamente.";
+
+      msgEl.className = "msg ok";
+
+      e.target.reset();
+
+    });
+
+
+
+    document.getElementById("saveSbConfigBtn").addEventListener("click", async () => {
+
+      const msgEl = document.getElementById("sbConfigMsg");
+
+      const urlVal = document.getElementById("sbUrlInput").value.trim();
+
+      const anonVal = document.getElementById("sbAnonInput").value.trim();
+
+      localStorage.setItem(STORAGE_KEYS.sbUrl, urlVal);
+
+      localStorage.setItem(STORAGE_KEYS.sbAnon, anonVal);
+
+      msgEl.textContent = "Configuración guardada. Probando conexión...";
+
+      msgEl.className = "msg ok";
+
+      await loadMembers();
+
+    });
+
+
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+
+        btn.classList.add("active");
+
+        document.getElementById(btn.dataset.tab).classList.add("active");
+
+      });
+
+    });
+
+
+
+    (async function init() {
+
+      await checkMemberScanMode();
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
